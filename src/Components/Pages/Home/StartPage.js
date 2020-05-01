@@ -39,9 +39,9 @@ const useStyles = makeStyles((theme) => ({
     },
     appBarSpacer: theme.mixins.toolbar,
     content: {
-       // flexGrow: 1,
-        height: '45vh',
-       // overflow: 'auto',
+        flexGrow: 1,
+        height: '55vh',
+        overflow: 'visible',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
