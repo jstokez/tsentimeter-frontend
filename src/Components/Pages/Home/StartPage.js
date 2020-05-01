@@ -15,9 +15,8 @@ function App() {
     // Get Request : Return a single Tweet of topic - "Biden"
     useEffect(() => {
         apiService.getTweetsByTopic("Biden")
-            .then(res => res.json())
-            .then(data => {
-                setBidenTweet(data);
+            .then(res => {
+                setBidenTweet(res.data);
                 setLoaded(true);
                 setError(null);
             })
