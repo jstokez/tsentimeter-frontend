@@ -2,21 +2,21 @@ import React from 'react';
 import './App.css';
 import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
 import 'bootstrap/dist/css/bootstrap.css';
-
-import HomePage from '../Pages/Home/HomePage'
-import StartPage from '../Pages/Home/StartPage'
+import StartPage from '../Pages/Home/StartPage';
+import Dashboard from '../Pages/Dash/Dashboard';
 
 function App() {
   return (
-    <Router>
+   // <Router>
       <div className="App">
+        <Dashboard />
         <header className="App-body">
-          <Switch>
+          {/* <Switch>
             <Route path="/" exact component={StartPage}/>
-          </Switch>
+          </Switch> */}
         </header>
       </div>
-    </Router>
+    // </Router>
   )
 }
 
