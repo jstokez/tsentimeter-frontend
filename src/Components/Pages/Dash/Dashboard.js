@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import clsx from 'clsx';
 import { makeStyles } from '@material-ui/core/styles';
 import CssBaseline from '@material-ui/core/CssBaseline';
@@ -25,6 +25,10 @@ import Chart from './Chart';
 import Deposits from './Deposits';
 import Orders from './Orders';
 import twit from './twittrends_icon.png';
+import { useHistory } from 'react-router-dom';
+
+import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
+import StartPage from '../Home/StartPage';
 
 function Copyright() {
   return (
@@ -34,7 +38,6 @@ function Copyright() {
         TwitTrends
       </Link>{' '}
       {new Date().getFullYear()}
-      {'.'}
     </Typography>
   );
 }
@@ -122,13 +125,25 @@ const useStyles = makeStyles((theme) => ({
 
 export default function Dashboard() {
   const classes = useStyles();
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = useState(false);
+  const history = useHistory();
+
+  const handleAbout = () => {
+    history.push("/about")
+  }
+
+  const handleHome = () => {
+    history.push("/")
+  }
+
   const handleDrawerOpen = () => {
     setOpen(true);
   };
   const handleDrawerClose = () => {
     setOpen(false);
   };
+
+
   const fixedHeightPaper = clsx(classes.paper, classes.fixedHeight);
 
   return (
@@ -145,7 +160,7 @@ export default function Dashboard() {
           >
             <MenuIcon />
           </IconButton>
-          <IconButton edge="start" className={classes.menuButton} color="inherit" aria-label="menu">
+          <IconButton onClick={handleHome} edge="start" className={classes.menuButton} color="inherit" aria-label="menu">
             <img
               src={twit}
               height="52"
@@ -155,7 +170,7 @@ export default function Dashboard() {
           <Typography component="h1" variant="h6" color="inherit" noWrap className={classes.title}>
             {/* Current Trends */}
           </Typography>
-          <IconButton color="inherit">
+          <IconButton onClick={handleAbout} color="inherit">
             <InfoOutlinedIcon />
           </IconButton>
         </Toolbar>
