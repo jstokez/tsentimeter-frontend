@@ -1,23 +1,23 @@
 import React, { useState, useEffect } from 'react';
 import { TwitterTweetEmbed } from 'react-twitter-embed';
 import ApiService from '../../../api/ApiService';
-
+import IconButton from '@material-ui/core/IconButton';
 import clsx from 'clsx';
 import { makeStyles } from '@material-ui/core/styles';
 
 import AppBar from '@material-ui/core/AppBar';
 import Toolbar from '@material-ui/core/Toolbar';
-
-import IconButton from '@material-ui/core/IconButton';
 import Typography from '@material-ui/core/Typography';
 import twit from '../Dash/twittrends_icon.png';
 import { useHistory } from 'react-router-dom';
-
+import SearchIcon from '@material-ui/icons/Search';
 import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
 import StartPage from '../Home/StartPage';
 import ArrowBackIosIcon from '@material-ui/icons/ArrowBackIos';
 import TextField from '@material-ui/core/TextField';
 import Autocomplete from '@material-ui/lab/Autocomplete';
+import { useForm } from 'react-hook-form';
+import { DevTool } from 'react-hook-form-devtools'
 
 const apiService = new ApiService();
 const drawerWidth = 240;
@@ -69,43 +69,6 @@ const sentimentOptions = [
   { sentiment: "Negative" }
 ]
 
-function TopicBox() {
-  return (
-    <Autocomplete
-      id="topic-box"
-      options={topicOptions}
-      getOptionLabel={(option) => option.topic}
-      style={{ width: 300 }}
-      renderInput={(params) => <TextField {...params} label="Select Topic" variant="outlined" />}
-    />
-  );
-}
-
-function SentimentBox() {
-  return (
-    <Autocomplete
-      id="sentiment-box"
-      options={sentimentOptions}
-      getOptionLabel={(option) => option.sentiment}
-      style={{ width: 300 }}
-      renderInput={(params) => <TextField {...params} label="Select Sentiment" variant="outlined" />}
-    />
-  );
-}
-
-function CountBox() {
-  return (
-    <TextField
-      id='count-box'
-      id="outlined-basic"
-      label="Tweet Count"
-      variant="outlined"
-      style={{ width: 300 }}
-    />
-  );
-}
-
-
 function Tweets() {
 
   const classes = useStyles();
@@ -114,6 +77,18 @@ function Tweets() {
   const [isLoaded, setLoaded] = useState(false);
   const [error, setError] = useState(null);
   const [tweets, setTweets] = useState(['', '']);
+
+  const { register, errors, handleSubmit, control } = useForm({
+    // mode: 'onChange',
+    // reValidateMode: 'onChange',
+    defaultValues: {
+      topic: "Trump",
+      sentiment: "1",
+      count: ""
+    }
+  })
+
+  const onSubmit = data => console.log(data);
 
   const handleBack = () => {
     history.push("/")
@@ -148,7 +123,7 @@ function Tweets() {
         </IconButton>
         <Typography variant="h6" className={classes.title}>
           Real Tweets
-        </Typography>        
+        </Typography>
       </Toolbar>
     </AppBar>
   )
@@ -164,12 +139,63 @@ function Tweets() {
       <div className={classes.content}>
         {navbar}
         {spacer}
+        <DevTool control={control} />
         <br />
-        <TopicBox />
-        <br />
-        <SentimentBox />
-        <br />
-        <CountBox />
+        <form onSubmit={handleSubmit((onSubmit) => { })}>
+          <Autocomplete
+            id="topic-box"
+            options={topicOptions}
+            getOptionLabel={(option) => option.topic}
+            style={{ width: 300 }}
+            renderInput={(params) =>
+              <TextField {...params}
+                label="Select Topic"
+                variant="outlined"
+                type="text"
+                name="topic"
+                error={!!errors.topic}
+                inputRef={register({ required: true })}
+              />
+            }
+          />
+          <br />
+          <Autocomplete
+            id="sentiment-box"
+            options={sentimentOptions}
+            getOptionLabel={(option) => option.sentiment}
+            style={{ width: 300 }}
+            renderInput={(params) =>
+              <TextField {...params}
+                label="Select Sentiment"
+                variant="outlined"
+                type="text"
+                name="sentiment"
+                error={!!errors.sentiment}
+                inputRef={register({ required: true })}
+              />
+            }
+          />
+          <br />
+          <TextField
+            id="outlined-basic"
+            label="Tweet Count"
+            variant="outlined"
+            type="number"
+            name="count"
+            style={{ width: 300 }}
+            error={!!errors.count}
+            inputRef={register({ required: true })}
+          />
+          <br/>
+          <IconButton
+            variant="contained"
+            size="large"
+            color="primary"
+            disabled={!!errors.sentiment || !!errors.topic || !!errors.count}
+          >
+            <SearchIcon/>
+          </IconButton>
+        </form>
         <br />
         <main className={classes.content}> {tweets.map((item, i) =>
           <TwitterTweetEmbed key={i} tweetId={item.tweet_id} />)}
