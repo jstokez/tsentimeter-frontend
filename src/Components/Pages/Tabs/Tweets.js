@@ -74,7 +74,7 @@ function Tweets() {
   const classes = useStyles();
   const history = useHistory();
 
-  const [isLoaded, setLoaded] = useState(false);
+  const [isLoaded, setLoaded] = useState(true);
   const [error, setError] = useState(null);
   const [tweets, setTweets] = useState(['', '']);
 
@@ -82,8 +82,8 @@ function Tweets() {
     // mode: 'onChange',
     // reValidateMode: 'onChange',
     defaultValues: {
-      topic: "Trump",
-      sentiment: "1",
+      topic: "",
+      sentiment: "",
       count: ""
     }
   })
@@ -94,19 +94,52 @@ function Tweets() {
     history.push("/")
   }
 
-  useEffect(() => {
-    apiService.getTweetsTopicSentimentCount('Biden', 1, 10)
-      .then(res => {
-        const bet = res.data['sentiments'];
-        setTweets(bet);
-        setLoaded(true);
-        setError(null);
-      })
-      .catch(error => {
-        setLoaded(true);
-        setError(error);
-      })
-  })
+  let clicked = false;
+
+  // useEffect(() => {
+  //   apiService.getTweetsTopicSentimentCount("Trump", 1, 10)
+  //     .then(res => {
+  //       const bet = res.data['sentiments'];
+  //       setTweets(bet);
+  //       setLoaded(true);
+  //       setError(null);
+  //     })
+  //     .catch(error => {
+  //       setLoaded(true);
+  //       setError(error);
+  //     })
+  // })
+
+  const handleSearch = () => {
+    let mounted = true;
+    if (getValues().topic != "" &&
+      getValues().sentiment != "" &&
+      getValues().count != "") {
+
+      setLoaded(false);
+
+      let numSentiment;
+      if (getValues().sentiment == 'Positive') {
+        numSentiment = 1;
+      }
+      else if (getValues().sentiment == 'Negative') {
+        numSentiment = 0;
+      }
+
+      apiService.getTweetsTopicSentimentCount(getValues().topic, numSentiment, getValues().count)
+        .then(res => {
+          const senti = res.data['sentiments'];
+          setTweets(senti);
+          setLoaded(true);
+          setError(null);
+        })
+        .catch(error => {
+          setLoaded(true);
+          setError(error);
+        })
+    }
+
+  }
 
   const navbar = (
     <AppBar className={clsx(classes.appBar)}>
@@ -130,16 +163,35 @@ function Tweets() {
 
   const spacer = <p className={classes.appBarSpacer}></p>
 
+  // let outTweets;
+  // if (clicked) {
+  // outTweets =
+  //   <main className={classes.content}> {tweets.map((item, i) =>
+  //     <TwitterTweetEmbed key={i} tweetId={item.tweet_id} />)}
+  //   </main>
+  // }
+  // else {
+  //   outTweets = <main>shit</main>
+  // }
+
+  // var i;
+  // for (i = 0; i < tweets.length; i++) {
+  //   console.log(tweets[i]['tweet_id'])
+  //   tweets[i]['tweet_id'] = String(tweets[i]['tweet_id']);
+  //   console.log(typeof tweets[i]['tweet_id'])
+  // }
+
   if (error) {
     return <div> {navbar} {spacer} Error: {error.message}</div>
-  } else if (!isLoaded) {
-    return <div> {navbar} {spacer} Loading...</div>
-  } else {
+  }
+  //else if (!isLoaded) {
+  //   return <div> {navbar} {spacer} Loading...</div> }
+  else {
     return (
       <div className={classes.content}>
         {navbar}
         {spacer}
-        <DevTool control={control} />
+        {/* <DevTool control={control} /> */}
         <br />
         <form onSubmit={handleSubmit((onSubmit) => { })}>
           <Autocomplete
@@ -186,21 +238,22 @@ function Tweets() {
             error={!!errors.count}
             inputRef={register({ required: true })}
           />
-          <br/>
+          <br />
           <IconButton
             variant="contained"
-            size="large"
+            size="medium"
             color="primary"
-            disabled={!!errors.sentiment || !!errors.topic || !!errors.count}
+            disabled={!!errors.sentiment || !!errors.topic || !!errors.count || !isLoaded}
+            onClick={handleSearch}
           >
-            <SearchIcon/>
+            <SearchIcon />
           </IconButton>
         </form>
         <br />
         <main className={classes.content}> {tweets.map((item, i) =>
           <TwitterTweetEmbed key={i} tweetId={item.tweet_id} />)}
         </main>
-        <div>{JSON.stringify(getValues())}</div>
+        {/* <div>{JSON.stringify(getValues())}</div> */}
       </div>
 
     );
