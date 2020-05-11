@@ -137,9 +137,9 @@ function App() {
                 <main className={classes.content}>
                     <TwitterTweetEmbed tweetId={bidenTweet.tweet_id} />
                 </main>
-                <p> This is a test {testTweet.map((item, i) =>
+                {/* <p> This is a test {testTweet.map((item, i) =>
                     <TwitterTweetEmbed key={i} tweetId={item} />)}
-                </p>
+                </p> */}
             </div>
         );
     }

@@ -5,22 +5,25 @@ import ListItemText from '@material-ui/core/ListItemText';
 import TimelineIcon from '@material-ui/icons/Timeline';
 import TwitterIcon from '@material-ui/icons/Twitter';
 import WhatshotIcon from '@material-ui/icons/Whatshot';
-
 import List from '@material-ui/core/List';
+//import { useHistory } from 'react-router-dom';
 
-function hotHandler(event) {
-  console.log('Hot Template')
-}
+export default function TabList(props) {
+  
+  const hotHandler = () => {
+    props.history.push("/about")
+  }
 
-function trendHandler(event) {
-  console.log('Trend Template')
-}
+  const trendHandler = () => {
+    props.history.push("/about")
+  }
 
-function tweetHandler(event) {
-  console.log('Tweet Template')
-}
+  const tweetHandler = () => {
+    props.history.push("/about")
+  }
 
-export const TabList = (
+
+  return (
   <List>
     <ListItem button
       onClick = {hotHandler}
@@ -48,3 +51,4 @@ export const TabList = (
     </ListItem>
   </List>
 );
+  };

@@ -18,7 +18,7 @@ import Link from '@material-ui/core/Link';
 import MenuIcon from '@material-ui/icons/Menu';
 import ChevronLeftIcon from '@material-ui/icons/ChevronLeft';
 import NotificationsIcon from '@material-ui/icons/Notifications';
-import { TabList } from './TabList';
+import TabList from './TabList';
 import InfoOutlinedIcon from '@material-ui/icons/InfoOutlined';
 import Button from '@material-ui/core/Button';
 import Chart from './Chart';
@@ -215,7 +215,7 @@ export default function Dashboard() {
           </IconButton>
         </div>
         <Divider />
-        {TabList}
+        <TabList history={history}/>
       </Drawer>
       <main className={classes.content}>
         <div className={classes.appBarSpacer} />
