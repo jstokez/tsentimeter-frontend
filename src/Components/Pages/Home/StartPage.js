@@ -61,13 +61,18 @@ function App() {
     const [error, setError] = useState(null);
     const history = useHistory();
 
+    const [isTestLoaded, setTestLoaded] = useState(false);
+    const [testTweet, setTestTweet] = useState(['Test1', 'Test2']);
+    const [testError, setTestError] = useState(null);
+
+
     const handleBack = () => {
-      history.push("/")
+        history.push("/")
     }
 
     // Get Request : Return a single Tweet of topic - "Biden"
     useEffect(() => {
-        apiService.getTweetsByTopic("Biden")
+        apiService.getTweetsTopic("Biden")
             .then(res => {
                 setBidenTweet(res.data);
                 setLoaded(true);
@@ -78,6 +83,20 @@ function App() {
                 setError(error);
             });
     }, []);
+
+    useEffect(() => {
+        apiService.getTweetsTopicSentimentCount('Biden', 1, 10)
+            .then(res => {
+                const bet = res.data['tweet_ids'];
+                setTestTweet(bet);
+                setTestLoaded(true);
+                setTestError(null);
+            })
+            .catch(error => {
+                setTestLoaded(true);
+                setTestError(testError);
+            })
+    })
 
     console.log(bidenTweet);
 
@@ -118,6 +137,9 @@ function App() {
                 <main className={classes.content}>
                     <TwitterTweetEmbed tweetId={bidenTweet.tweet_id} />
                 </main>
+                <p> This is a test {testTweet.map((item, i) =>
+                    <TwitterTweetEmbed key={i} tweetId={item} />)}
+                </p>
             </div>
         );
     }
