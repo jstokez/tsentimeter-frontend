@@ -8,21 +8,39 @@ import WhatshotIcon from '@material-ui/icons/Whatshot';
 
 import List from '@material-ui/core/List';
 
+function hotHandler(event) {
+  console.log('Hot Template')
+}
+
+function trendHandler(event) {
+  console.log('Trend Template')
+}
+
+function tweetHandler(event) {
+  console.log('Tweet Template')
+}
+
 export const TabList = (
   <List>
-    <ListItem button>
+    <ListItem button
+      onClick = {hotHandler}
+    >
       <ListItemIcon>
         <WhatshotIcon />
       </ListItemIcon>
       <ListItemText primary="Hot Topics" />
     </ListItem>
-    <ListItem button>
+    <ListItem button
+      onClick = {trendHandler}
+    >
       <ListItemIcon>
         <TimelineIcon />
       </ListItemIcon>
       <ListItemText primary="Trends Over Time" />
     </ListItem>
-    <ListItem button>
+    <ListItem button
+      onClick = {tweetHandler}
+    >
       <ListItemIcon>
         <TwitterIcon />
       </ListItemIcon>
