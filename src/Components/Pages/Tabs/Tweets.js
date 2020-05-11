@@ -78,7 +78,7 @@ function Tweets() {
   const [error, setError] = useState(null);
   const [tweets, setTweets] = useState(['', '']);
 
-  const { register, errors, handleSubmit, control } = useForm({
+  const { register, errors, handleSubmit, control, getValues } = useForm({
     // mode: 'onChange',
     // reValidateMode: 'onChange',
     defaultValues: {
@@ -200,6 +200,7 @@ function Tweets() {
         <main className={classes.content}> {tweets.map((item, i) =>
           <TwitterTweetEmbed key={i} tweetId={item.tweet_id} />)}
         </main>
+        <div>{JSON.stringify(getValues())}</div>
       </div>
 
     );
