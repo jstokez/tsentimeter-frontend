@@ -9,17 +9,17 @@ import List from '@material-ui/core/List';
 //import { useHistory } from 'react-router-dom';
 
 export default function TabList(props) {
-  
+  // this should just stay at home as home is hot topics
   const hotHandler = () => {
-    props.history.push("/about")
+    props.history.push("/")
   }
-
+  // this should take you to the trends tab
   const trendHandler = () => {
-    props.history.push("/about")
+    props.history.push("/trends")
   }
 
   const tweetHandler = () => {
-    props.history.push("/about")
+    props.history.push("/tweets")
   }
 
 
