@@ -16,6 +16,7 @@ import TextField from '@material-ui/core/TextField';
 import Autocomplete from '@material-ui/lab/Autocomplete';
 import { useForm } from 'react-hook-form';
 import { DevTool } from 'react-hook-form-devtools'
+import Container from '@material-ui/core/Container';
 import { ResponsiveLine } from '@nivo/line';
 import TrendingUpIcon from '@material-ui/icons/TrendingUp';
 const apiService = new ApiService();
@@ -49,6 +50,18 @@ const useStyles = makeStyles((theme) => ({
     alignItems: 'center',
     justifyContent: 'center'
   },
+  content2: {
+    height: '100%',
+    width: '100%',
+    display: 'flex',
+    flexDirection: 'column',
+    // flexGrow: 1,
+    height: '200vh',
+    overflow: 'hidden',
+    // display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
   contentHead: {
     height: '12vh',
     display: 'flex',
@@ -68,185 +81,52 @@ const topicBOptions = [
   { topic: "None" }
 ]
 
-const rangeOptions = [
-  { range: "Yearly" },
-  { range: "Monthly" },
-  { range: "Hourly" },
+const yearOptions = [
+  { year: "2020" }
 ]
 
-  // Template data for variable line graph
-  const deta = [
+// Template data for variable line graph
+const deta = [
+  {
+    "id": "Trump",
+    "color": "hsl(60, 70%, 50%)",
+    "data": [
+      {
+        "x": "Apr",
+        "y": 0.44
+      },
+      {
+        "x": "May",
+        "y": 0.66
+      }
+    ]
+  },
+  {
+    "id": "france",
+    "color": "hsl(169, 70%, 50%)",
+    "data": [
+      {
+        "x": "others",
+        "y": 231
+      }
+    ]
+  }
+]
+
+
+const defTweet =
+  [
     {
-      "id": "japan",
-      "color": "hsl(60, 70%, 50%)",
+      "id": "Waiting...",
+      "color": "hsl(184, 70%, 50%)",
       "data": [
         {
-          "x": "plane",
-          "y": 147
-        },
-        {
-          "x": "helicopter",
-          "y": 69
-        },
-        {
-          "x": "boat",
-          "y": 23
-        },
-        {
-          "x": "train",
-          "y": 140
-        },
-        {
-          "x": "subway",
-          "y": 26
-        },
-        {
-          "x": "bus",
-          "y": 53
-        },
-        {
-          "x": "car",
-          "y": 30
-        },
-        {
-          "x": "moto",
-          "y": 239
-        },
-        {
-          "x": "bicycle",
-          "y": 196
-        },
-        {
-          "x": "horse",
-          "y": 106
-        },
-        {
-          "x": "skateboard",
-          "y": 262
-        },
-        {
-          "x": "others",
-          "y": 273
-        }
-      ]
-    },
-    {
-      "id": "france",
-      "color": "hsl(169, 70%, 50%)",
-      "data": [
-        {
-          "x": "plane",
-          "y": 280
-        },
-        {
-          "x": "helicopter",
-          "y": 234
-        },
-        {
-          "x": "boat",
-          "y": 71
-        },
-        {
-          "x": "train",
-          "y": 60
-        },
-        {
-          "x": "subway",
-          "y": 182
-        },
-        {
-          "x": "bus",
-          "y": 81
-        },
-        {
-          "x": "car",
-          "y": 65
-        },
-        {
-          "x": "moto",
-          "y": 189
-        },
-        {
-          "x": "bicycle",
-          "y": 147
-        },
-        {
-          "x": "horse",
-          "y": 96
-        },
-        {
-          "x": "skateboard",
-          "y": 297
-        },
-        {
-          "x": "others",
-          "y": 231
+          "x": "Waiting..",
+          "y": 0
         }
       ]
     }
   ]
-
-  const lineGraph =
-    <ResponsiveLine
-      data={deta}
-      margin={{ top: 50, right: 110, bottom: 50, left: 60 }}
-      xScale={{ type: 'point' }}
-      yScale={{ type: 'linear', min: 'auto', max: 'auto', stacked: true, reverse: false }}
-      axisTop={null}
-      axisRight={null}
-      axisBottom={{
-        orient: 'bottom',
-        tickSize: 5,
-        tickPadding: 5,
-        tickRotation: 0,
-        legend: 'transportation',
-        legendOffset: 36,
-        legendPosition: 'middle'
-      }}
-      axisLeft={{
-        orient: 'left',
-        tickSize: 5,
-        tickPadding: 5,
-        tickRotation: 0,
-        legend: 'count',
-        legendOffset: -40,
-        legendPosition: 'middle'
-      }}
-      colors={{ scheme: 'nivo' }}
-      pointSize={10}
-      pointColor={{ theme: 'background' }}
-      pointBorderWidth={2}
-      pointBorderColor={{ from: 'serieColor' }}
-      pointLabel="y"
-      pointLabelYOffset={-12}
-      useMesh={true}
-      legends={[
-        {
-          anchor: 'bottom-right',
-          direction: 'column',
-          justify: false,
-          translateX: 100,
-          translateY: 0,
-          itemsSpacing: 0,
-          itemDirection: 'left-to-right',
-          itemWidth: 80,
-          itemHeight: 20,
-          itemOpacity: 0.75,
-          symbolSize: 12,
-          symbolShape: 'circle',
-          symbolBorderColor: 'rgba(0, 0, 0, .5)',
-          effects: [
-            {
-              on: 'hover',
-              style: {
-                itemBackground: 'rgba(0, 0, 0, .03)',
-                itemOpacity: 1
-              }
-            }
-          ]
-        }
-      ]}
-    />
 
 function Yearly() {
 
@@ -255,7 +135,7 @@ function Yearly() {
 
   const [isLoaded, setLoaded] = useState(true);
   const [error, setError] = useState(null);
-  const [tweets, setTweets] = useState(['', '']);
+  const [tweets, setTweets] = useState(defTweet);
 
   //remove handleSubmit
   const { register, handleSubmit, errors, reset, control, getValues } = useForm({
@@ -264,10 +144,7 @@ function Yearly() {
     defaultValues: {
       topic: "",
       topicB: "",
-      range: "",
       year: "",
-      month: "",
-      day: ""
     }
   })
 
@@ -278,18 +155,33 @@ function Yearly() {
   }
 
   const handleSearch = () => {
-    setTweets(["", ""])
+    setTweets(defTweet)
     if (getValues().topic != "" &&
       // getValues().topicB != "" && // removing this condition because you can compare with nothing for isolated graph
-      getValues().range != "") {
+      getValues().year != "") {
 
       setLoaded(false);
-      // We will need 3 differnt API calls depending on the choice of user for yearly, monthly, daily
-      // The yearly call only needs topic and year so we can handle that one first
+      // For yearly, you will need to do an API call for each one Lets do one at a time
       apiService.getTweetsTopicYear(getValues().topic, getValues().year)
         .then(res => {
           const senti = res.data['sentiments'];
-          setTweets(senti);
+          //we will also be able to collect tweet count here too if needed
+          let newData = [];
+          for (let i = 0; i < senti.length; i++) {
+            newData[i] = { "x": senti[i].month, "y": senti[i].sentiment };
+          }
+
+          let dater =
+            [
+              {
+                "id": getValues().topic,
+                "color": "hsl(60, 70%, 50%)",
+                "data": newData
+              }
+            ]
+
+          // console.log(dater)
+          setTweets(dater);
           setLoaded(true);
           setError(null);
         })
@@ -319,6 +211,8 @@ function Yearly() {
       </Toolbar>
     </AppBar>
   )
+
+
 
   const spacer = <p className={classes.appBarSpacer}></p>
 
@@ -369,19 +263,19 @@ function Yearly() {
           />
           <br />
           <Autocomplete
-            id="range-box"
-            options={rangeOptions}
-            getOptionLabel={(option) => option.range}
+            id="year-box"
+            options={yearOptions}
+            getOptionLabel={(option) => option.year}
             style={{ width: 300 }}
             renderInput={(params) =>
               <TextField {...params}
                 id="outlined-basic"
-                label="Select Range"
+                label="Select Year"
                 variant="outlined"
                 type="text"
-                name="range"
+                name="year"
                 style={{ width: 300 }}
-                error={!!errors.range}
+                error={!!errors.year}
                 inputRef={register({ required: true })}
               />
             }
@@ -394,12 +288,73 @@ function Yearly() {
             type="submit"
             disabled={!isLoaded}
             onClick={handleSearch}
-          > 
-          <TrendingUpIcon fontSize="large"/>
+          >
+            <TrendingUpIcon fontSize="large" />
           </IconButton>
         </form>
         <br />
-        {lineGraph}
+        <Container className={classes.content2}>
+          <ResponsiveLine
+            data={tweets}
+            margin={{ top: 50, right: 110, bottom: 50, left: 60 }}
+            xScale={{ type: 'point' }}
+            yScale={{ type: 'linear', min: 'auto', max: 'auto', stacked: true, reverse: false }}
+            axisTop={null}
+            axisRight={null}
+            axisBottom={{
+              orient: 'bottom',
+              tickSize: 5,
+              tickPadding: 5,
+              tickRotation: 0,
+              legend: 'Months',
+              legendOffset: 36,
+              legendPosition: 'middle'
+            }}
+            axisLeft={{
+              orient: 'left',
+              tickSize: 5,
+              tickPadding: 5,
+              tickRotation: 0,
+              legend: 'Average Sentiment',
+              legendOffset: -55,
+              legendPosition: 'middle'
+            }}
+            colors={{ scheme: 'nivo' }}
+            pointSize={10}
+            pointColor={{ theme: 'background' }}
+            pointBorderWidth={2}
+            pointBorderColor={{ from: 'serieColor' }}
+            pointLabel="y"
+            pointLabelYOffset={-12}
+            useMesh={true}
+            legends={[
+              {
+                anchor: 'bottom-right',
+                direction: 'column',
+                justify: false,
+                translateX: 100,
+                translateY: 0,
+                itemsSpacing: 0,
+                itemDirection: 'left-to-right',
+                itemWidth: 80,
+                itemHeight: 20,
+                itemOpacity: 0.75,
+                symbolSize: 12,
+                symbolShape: 'circle',
+                symbolBorderColor: 'rgba(0, 0, 0, .5)',
+                effects: [
+                  {
+                    on: 'hover',
+                    style: {
+                      itemBackground: 'rgba(0, 0, 0, .03)',
+                      itemOpacity: 1
+                    }
+                  }
+                ]
+              }
+            ]}
+          />
+        </Container>
         <main className={classes.content}>
         </main>
       </div>
