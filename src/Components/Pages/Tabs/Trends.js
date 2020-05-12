@@ -18,6 +18,7 @@ import TextField from '@material-ui/core/TextField';
 import Autocomplete from '@material-ui/lab/Autocomplete';
 import { useForm } from 'react-hook-form';
 import { DevTool } from 'react-hook-form-devtools'
+import { ResponsiveLine } from '@nivo/line';
 
 const apiService = new ApiService();
 const drawerWidth = 240;
@@ -69,6 +70,188 @@ const sentimentOptions = [
   { sentiment: "Negative" }
 ]
 
+const countOptions = [
+  { count: "10" },
+  { count: "25" },
+  { count: "50" },
+  { count: "75" },
+  { count: "100" },
+]
+
+  // Template data for variable line graph
+  const deta = [
+    {
+      "id": "japan",
+      "color": "hsl(60, 70%, 50%)",
+      "data": [
+        {
+          "x": "plane",
+          "y": 147
+        },
+        {
+          "x": "helicopter",
+          "y": 69
+        },
+        {
+          "x": "boat",
+          "y": 23
+        },
+        {
+          "x": "train",
+          "y": 140
+        },
+        {
+          "x": "subway",
+          "y": 26
+        },
+        {
+          "x": "bus",
+          "y": 53
+        },
+        {
+          "x": "car",
+          "y": 30
+        },
+        {
+          "x": "moto",
+          "y": 239
+        },
+        {
+          "x": "bicycle",
+          "y": 196
+        },
+        {
+          "x": "horse",
+          "y": 106
+        },
+        {
+          "x": "skateboard",
+          "y": 262
+        },
+        {
+          "x": "others",
+          "y": 273
+        }
+      ]
+    },
+    {
+      "id": "france",
+      "color": "hsl(169, 70%, 50%)",
+      "data": [
+        {
+          "x": "plane",
+          "y": 280
+        },
+        {
+          "x": "helicopter",
+          "y": 234
+        },
+        {
+          "x": "boat",
+          "y": 71
+        },
+        {
+          "x": "train",
+          "y": 60
+        },
+        {
+          "x": "subway",
+          "y": 182
+        },
+        {
+          "x": "bus",
+          "y": 81
+        },
+        {
+          "x": "car",
+          "y": 65
+        },
+        {
+          "x": "moto",
+          "y": 189
+        },
+        {
+          "x": "bicycle",
+          "y": 147
+        },
+        {
+          "x": "horse",
+          "y": 96
+        },
+        {
+          "x": "skateboard",
+          "y": 297
+        },
+        {
+          "x": "others",
+          "y": 231
+        }
+      ]
+    }
+  ]
+
+  const lineGraph =
+    <ResponsiveLine
+      data={deta}
+      margin={{ top: 50, right: 110, bottom: 50, left: 60 }}
+      xScale={{ type: 'point' }}
+      yScale={{ type: 'linear', min: 'auto', max: 'auto', stacked: true, reverse: false }}
+      axisTop={null}
+      axisRight={null}
+      axisBottom={{
+        orient: 'bottom',
+        tickSize: 5,
+        tickPadding: 5,
+        tickRotation: 0,
+        legend: 'transportation',
+        legendOffset: 36,
+        legendPosition: 'middle'
+      }}
+      axisLeft={{
+        orient: 'left',
+        tickSize: 5,
+        tickPadding: 5,
+        tickRotation: 0,
+        legend: 'count',
+        legendOffset: -40,
+        legendPosition: 'middle'
+      }}
+      colors={{ scheme: 'nivo' }}
+      pointSize={10}
+      pointColor={{ theme: 'background' }}
+      pointBorderWidth={2}
+      pointBorderColor={{ from: 'serieColor' }}
+      pointLabel="y"
+      pointLabelYOffset={-12}
+      useMesh={true}
+      legends={[
+        {
+          anchor: 'bottom-right',
+          direction: 'column',
+          justify: false,
+          translateX: 100,
+          translateY: 0,
+          itemsSpacing: 0,
+          itemDirection: 'left-to-right',
+          itemWidth: 80,
+          itemHeight: 20,
+          itemOpacity: 0.75,
+          symbolSize: 12,
+          symbolShape: 'circle',
+          symbolBorderColor: 'rgba(0, 0, 0, .5)',
+          effects: [
+            {
+              on: 'hover',
+              style: {
+                itemBackground: 'rgba(0, 0, 0, .03)',
+                itemOpacity: 1
+              }
+            }
+          ]
+        }
+      ]}
+    />
+
 function Trends() {
 
   const classes = useStyles();
@@ -78,9 +261,10 @@ function Trends() {
   const [error, setError] = useState(null);
   const [tweets, setTweets] = useState(['', '']);
 
-  const { register, errors, handleSubmit, control, getValues } = useForm({
-    // mode: 'onChange',
-    // reValidateMode: 'onChange',
+  //remove handleSubmit
+  const { register, handleSubmit, errors, reset, control, getValues } = useForm({
+    mode: 'onChange',
+    reValidateMode: 'onChange',
     defaultValues: {
       topic: "",
       sentiment: "",
@@ -94,24 +278,8 @@ function Trends() {
     history.push("/")
   }
 
-  let clicked = false;
-
-  // useEffect(() => {
-  //   apiService.getTweetsTopicSentimentCount("Trump", 1, 10)
-  //     .then(res => {
-  //       const bet = res.data['sentiments'];
-  //       setTweets(bet);
-  //       setLoaded(true);
-  //       setError(null);
-  //     })
-  //     .catch(error => {
-  //       setLoaded(true);
-  //       setError(error);
-  //     })
-  // })
-
   const handleSearch = () => {
-    let mounted = true;
+    setTweets(["", ""])
     if (getValues().topic != "" &&
       getValues().sentiment != "" &&
       getValues().count != "") {
@@ -139,6 +307,7 @@ function Trends() {
         })
     }
 
+
   }
 
   const navbar = (
@@ -155,7 +324,7 @@ function Trends() {
           />
         </IconButton>
         <Typography variant="h6" className={classes.title}>
-          Trends Over Time
+          Hot Topics
         </Typography>
       </Toolbar>
     </AppBar>
@@ -163,35 +332,15 @@ function Trends() {
 
   const spacer = <p className={classes.appBarSpacer}></p>
 
-  // let outTweets;
-  // if (clicked) {
-  // outTweets =
-  //   <main className={classes.content}> {tweets.map((item, i) =>
-  //     <TwitterTweetEmbed key={i} tweetId={item.tweet_id} />)}
-  //   </main>
-  // }
-  // else {
-  //   outTweets = <main>shit</main>
-  // }
-
-  // var i;
-  // for (i = 0; i < tweets.length; i++) {
-  //   console.log(tweets[i]['tweet_id'])
-  //   tweets[i]['tweet_id'] = String(tweets[i]['tweet_id']);
-  //   console.log(typeof tweets[i]['tweet_id'])
-  // }
-
   if (error) {
     return <div> {navbar} {spacer} Error: {error.message}</div>
   }
-  //else if (!isLoaded) {
-  //   return <div> {navbar} {spacer} Loading...</div> }
+
   else {
     return (
       <div className={classes.content}>
         {navbar}
         {spacer}
-        {/* <DevTool control={control} /> */}
         <br />
         <form onSubmit={handleSubmit((onSubmit) => { })}>
           <Autocomplete
@@ -228,32 +377,40 @@ function Trends() {
             }
           />
           <br />
-          <TextField
-            id="outlined-basic"
-            label="Tweet Count"
-            variant="outlined"
-            type="number"
-            name="count"
+          <Autocomplete
+            id="count-box"
+            options={countOptions}
+            getOptionLabel={(option) => option.count}
             style={{ width: 300 }}
-            error={!!errors.count}
-            inputRef={register({ required: true })}
+            renderInput={(params) =>
+              <TextField {...params}
+                id="outlined-basic"
+                label="Tweet Count"
+                variant="outlined"
+                type="text"
+                name="count"
+                style={{ width: 300 }}
+                error={!!errors.count}
+                inputRef={register({ required: true })}
+              />
+            }
           />
           <br />
           <IconButton
             variant="contained"
             size="medium"
             color="primary"
-            disabled={!!errors.sentiment || !!errors.topic || !!errors.count || !isLoaded}
+            type="submit"
+            disabled={!isLoaded}
             onClick={handleSearch}
-          >
-            <SearchIcon />
+          > 
+          <SearchIcon fontSize="large"/>
           </IconButton>
         </form>
         <br />
-        <main className={classes.content}> {tweets.map((item, i) =>
-          <TwitterTweetEmbed key={i} tweetId={item.tweet_id} />)}
+        {lineGraph}
+        <main className={classes.content}>
         </main>
-        {/* <div>{JSON.stringify(getValues())}</div> */}
       </div>
 
     );

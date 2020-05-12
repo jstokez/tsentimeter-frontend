@@ -103,8 +103,6 @@ function Tweets() {
     history.push("/")
   }
 
-  let clicked = false;
-
   // useEffect(() => {
   //   apiService.getTweetsTopicSentimentCount("Trump", 1, 10)
   //     .then(res => {
@@ -269,7 +267,7 @@ function Tweets() {
             size="medium"
             color="primary"
             type="submit"
-            disables={!isLoaded}
+            disabled={!isLoaded}
             // disabled={!!errors.sentiment || !!errors.topic || !!errors.count || !isLoaded}
             onClick={handleSearch}
           > 

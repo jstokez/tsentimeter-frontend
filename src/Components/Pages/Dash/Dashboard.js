@@ -147,6 +147,7 @@ export default function Dashboard() {
 
   const fixedHeightPaper = clsx(classes.paper, classes.fixedHeight);
 
+  // Template, has good grid could possibly use for homepage
   const Hot = (
     <Container maxWidth="lg" className={classes.container}>
       <Grid container spacing={3}>
@@ -175,7 +176,7 @@ export default function Dashboard() {
     </Container>
   )
 
-
+  // Template data for variable line graph
   const deta = [
     {
       "id": "japan",
