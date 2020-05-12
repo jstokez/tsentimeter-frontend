@@ -366,7 +366,7 @@ function Yearly() {
       <div className={classes.content}>
         {navbar}
         {spacer}
-        <DevTool control={control} />
+        {/* <DevTool control={control} /> */}
         <br />
         <form onSubmit={handleSubmit((onSubmit) => { })}>
           <Autocomplete
@@ -376,7 +376,7 @@ function Yearly() {
             style={{ width: 300 }}
             renderInput={(params) =>
               <TextField {...params}
-                label="Select Topic"
+                label="Topic"
                 variant="outlined"
                 type="text"
                 name="topic"
@@ -393,7 +393,7 @@ function Yearly() {
             style={{ width: 300 }}
             renderInput={(params) =>
               <TextField {...params}
-                label="Select Topic for Comparison"
+                label="Topic for Comparison (Optional)"
                 variant="outlined"
                 type="text"
                 name="topicB"
@@ -411,7 +411,7 @@ function Yearly() {
             renderInput={(params) =>
               <TextField {...params}
                 id="outlined-basic"
-                label="Select Year"
+                label="Year"
                 variant="outlined"
                 type="text"
                 name="year"

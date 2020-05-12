@@ -16,6 +16,7 @@ import TextField from '@material-ui/core/TextField';
 import Autocomplete from '@material-ui/lab/Autocomplete';
 import { useForm } from 'react-hook-form';
 import { DevTool } from 'react-hook-form-devtools'
+import Container from '@material-ui/core/Container';
 import { ResponsiveLine } from '@nivo/line';
 import TrendingUpIcon from '@material-ui/icons/TrendingUp';
 const apiService = new ApiService();
@@ -49,6 +50,17 @@ const useStyles = makeStyles((theme) => ({
     alignItems: 'center',
     justifyContent: 'center'
   },
+  content2: {
+    //height: '100%',
+    width: '100%',
+    display: 'flex',
+    flexDirection: 'column',
+    flexGrow: 5,
+    height: '56vh',
+    overflow: 'visible',
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
   contentHead: {
     height: '12vh',
     display: 'flex',
@@ -65,188 +77,104 @@ const topicOptions = [
 const topicBOptions = [
   { topic: "Trump" },
   { topic: "Biden" },
-  { topic: "None" }
 ]
 
-const rangeOptions = [
-  { range: "Yearly" },
-  { range: "Monthly" },
-  { range: "Hourly" },
+const yearOptions = [
+  { year: "2020" }
 ]
 
-  // Template data for variable line graph
-  const deta = [
+const monthOptions = [
+  { month: "Jan" },
+  { month: "Feb" },
+  { month: "Mar" },
+  { month: "Apr" },
+  { month: "May" },
+  { month: "Jun" },
+  { month: "Jul" },
+  { month: "Aug" },
+  { month: "Sep" },
+  { month: "Oct" },
+  { month: "Nov" },
+  { month: "Dec" }
+]
+
+// Template data for variable data, good for debugging
+const deta = [
+  {
+    "id": "Trump",
+    "color": "hsl(60, 70%, 50%)",
+    "data": [
+      {
+        "x": "01",
+        "y": 0.44
+      },
+      {
+        "x": "04",
+        "y": 0.66
+      }
+    ]
+  },
+  {
+    "id": "france",
+    "color": "hsl(169, 70%, 50%)",
+    "data": [
+      {
+        "x": "others",
+        "y": 231
+      }
+    ]
+  }
+]
+
+
+const defTweet =
+{
+  "id": "Waiting...",
+  "color": "hsl(161, 70%, 50%)",
+  "data": [
     {
-      "id": "japan",
-      "color": "hsl(60, 70%, 50%)",
-      "data": [
-        {
-          "x": "plane",
-          "y": 147
-        },
-        {
-          "x": "helicopter",
-          "y": 69
-        },
-        {
-          "x": "boat",
-          "y": 23
-        },
-        {
-          "x": "train",
-          "y": 140
-        },
-        {
-          "x": "subway",
-          "y": 26
-        },
-        {
-          "x": "bus",
-          "y": 53
-        },
-        {
-          "x": "car",
-          "y": 30
-        },
-        {
-          "x": "moto",
-          "y": 239
-        },
-        {
-          "x": "bicycle",
-          "y": 196
-        },
-        {
-          "x": "horse",
-          "y": 106
-        },
-        {
-          "x": "skateboard",
-          "y": 262
-        },
-        {
-          "x": "others",
-          "y": 273
-        }
-      ]
-    },
-    {
-      "id": "france",
-      "color": "hsl(169, 70%, 50%)",
-      "data": [
-        {
-          "x": "plane",
-          "y": 280
-        },
-        {
-          "x": "helicopter",
-          "y": 234
-        },
-        {
-          "x": "boat",
-          "y": 71
-        },
-        {
-          "x": "train",
-          "y": 60
-        },
-        {
-          "x": "subway",
-          "y": 182
-        },
-        {
-          "x": "bus",
-          "y": 81
-        },
-        {
-          "x": "car",
-          "y": 65
-        },
-        {
-          "x": "moto",
-          "y": 189
-        },
-        {
-          "x": "bicycle",
-          "y": 147
-        },
-        {
-          "x": "horse",
-          "y": 96
-        },
-        {
-          "x": "skateboard",
-          "y": 297
-        },
-        {
-          "x": "others",
-          "y": 231
-        }
-      ]
+      "x": "Waiting...",
+      "y": 0
     }
   ]
+}
 
-  const lineGraph =
-    <ResponsiveLine
-      data={deta}
-      margin={{ top: 50, right: 110, bottom: 50, left: 60 }}
-      xScale={{ type: 'point' }}
-      yScale={{ type: 'linear', min: 'auto', max: 'auto', stacked: true, reverse: false }}
-      axisTop={null}
-      axisRight={null}
-      axisBottom={{
-        orient: 'bottom',
-        tickSize: 5,
-        tickPadding: 5,
-        tickRotation: 0,
-        legend: 'transportation',
-        legendOffset: 36,
-        legendPosition: 'middle'
-      }}
-      axisLeft={{
-        orient: 'left',
-        tickSize: 5,
-        tickPadding: 5,
-        tickRotation: 0,
-        legend: 'count',
-        legendOffset: -40,
-        legendPosition: 'middle'
-      }}
-      colors={{ scheme: 'nivo' }}
-      pointSize={10}
-      pointColor={{ theme: 'background' }}
-      pointBorderWidth={2}
-      pointBorderColor={{ from: 'serieColor' }}
-      pointLabel="y"
-      pointLabelYOffset={-12}
-      useMesh={true}
-      legends={[
-        {
-          anchor: 'bottom-right',
-          direction: 'column',
-          justify: false,
-          translateX: 100,
-          translateY: 0,
-          itemsSpacing: 0,
-          itemDirection: 'left-to-right',
-          itemWidth: 80,
-          itemHeight: 20,
-          itemOpacity: 0.75,
-          symbolSize: 12,
-          symbolShape: 'circle',
-          symbolBorderColor: 'rgba(0, 0, 0, .5)',
-          effects: [
-            {
-              on: 'hover',
-              style: {
-                itemBackground: 'rgba(0, 0, 0, .03)',
-                itemOpacity: 1
-              }
-            }
-          ]
-        }
-      ]}
-    />
+const defTweet2 =
+{
+  "id": "Waiting..",
+  "color": "hsl(106, 70%, 50%)",
+  "data": [
+    {
+      "x": "Waiting...",
+      "y": 0
+    }
+  ]
+}
+
+const undefTweet =
+{
+  "id": "No Topic",
+  "color": "hsl(106, 70%, 50%)",
+  "data": [
+    {
+      "x": "No Data for that Period",
+      "y": 0
+    }
+  ]
+}
+
+const undefTweet2 =
+{
+  "id": "No 2nd Topic",
+  "color": "hsl(106, 70%, 50%)",
+  "data": [
+    {
+      "x": "No Data for that Period",
+      "y": 0
+    }
+  ]
+}
+
 
 function Monthly() {
 
@@ -254,8 +182,19 @@ function Monthly() {
   const history = useHistory();
 
   const [isLoaded, setLoaded] = useState(true);
+  const [isBLoaded, setBLoaded] = useState(true);
   const [error, setError] = useState(null);
-  const [tweets, setTweets] = useState(['', '']);
+  const [errorB, setBError] = useState(null);
+  const [tweets, setTweets] = useState(defTweet);
+  const [tweetsB, setBTweets] = useState(defTweet2);
+
+  const [undefFlag, setUndefFlag] = useState(false);
+  const [undefFlag2, setUndefFlag2] = useState(true);
+
+  const [compFlag, setCompFlag] = useState(false);
+
+  const compData = [tweets, tweetsB];
+  const soloData = [tweets];
 
   //remove handleSubmit
   const { register, handleSubmit, errors, reset, control, getValues } = useForm({
@@ -264,10 +203,8 @@ function Monthly() {
     defaultValues: {
       topic: "",
       topicB: "",
-      range: "",
       year: "",
       month: "",
-      day: ""
     }
   })
 
@@ -278,18 +215,52 @@ function Monthly() {
   }
 
   const handleSearch = () => {
-    setTweets(["", ""])
-    if (getValues().topic != "" &&
-      // getValues().topicB != "" && // removing this condition because you can compare with nothing for isolated graph
-      getValues().range != "") {
+    // console.log(typeof getValues().topicB)
+    if (getValues().topicB == "") {
+      setCompFlag(false);
+      setUndefFlag2(false);
+    }
+    else {
+      setCompFlag(true);
+      setUndefFlag2(true);
+    }
+
+    setTweets(defTweet);
+    setBTweets(defTweet2);
+    if (getValues().topic !== "" &&
+      // getValues().topicB !== "" && // removing this condition because you can compare with nothing for isolated graph
+      getValues().year !== "" && getValues().month !== "") {
 
       setLoaded(false);
-      // We will need 3 differnt API calls depending on the choice of user for yearly, monthly, daily
-      // The yearly call only needs topic and year so we can handle that one first
-      apiService.getTweetsTopicYear(getValues().topic, getValues().year)
+
+      apiService.getTweetsTopicMonth(getValues().topic, getValues().year, getValues().month)
         .then(res => {
           const senti = res.data['sentiments'];
-          setTweets(senti);
+          // console.log(senti)
+          //we will also be able to collect tweet count here too if needed
+          console.log(typeof senti[0])
+          let dater;
+          if (senti[0] !== undefined) {
+            setUndefFlag(false);
+            let newData = [];
+            for (let i = 0; i < senti.length; i++) {
+              newData[i] = { "x": senti[i].day, "y": senti[i].sentiment };
+            }
+            dater =
+            {
+              "id": getValues().topic,
+              "color": "hsl(161, 70%, 50%)",
+              "data": newData
+            }
+          }
+          // is undefined, no data
+          else {
+            dater = undefTweet;
+            setUndefFlag(true);
+          }
+
+          // console.log(dater)
+          setTweets(dater);
           setLoaded(true);
           setError(null);
         })
@@ -298,6 +269,52 @@ function Monthly() {
           setError(error);
         })
     }
+    // This is for handling the additional topic if wanted (not required)
+    if (getValues().topicB !== "" && getValues().year !== "" && getValues().month !== "") {
+
+      setBLoaded(false);
+      // For yearly, you will need to do an API call for each one Lets do one at a time
+      apiService.getTweetsTopicMonth(getValues().topicB, getValues().year, getValues().month)
+        .then(res => {
+          const senti = res.data['sentiments'];
+          console.log(senti)
+          //we will also be able to collect tweet count here too if needed
+          let daterB;
+          if (senti[0] !== undefined) {
+            setUndefFlag2(false);
+            let newDataB = [];
+            for (let i = 0; i < senti.length; i++) {
+              newDataB[i] = { "x": senti[i].day, "y": senti[i].sentiment };
+            }
+
+            daterB =
+
+            {
+              "id": getValues().topicB,
+              "color": "hsl(106, 70%, 50%)",
+              "data": newDataB
+            }
+          }
+          // is undef, no data
+          else {
+            daterB = undefTweet2
+            setUndefFlag2(true);
+          }
+
+
+          //  console.log(daterB)
+          setBTweets(daterB);
+          setBLoaded(true);
+          setBError(null);
+        })
+        .catch(error => {
+          setBLoaded(true);
+          setBError(error);
+        })
+    }
+
+
+
   }
 
   const navbar = (
@@ -320,16 +337,109 @@ function Monthly() {
     </AppBar>
   )
 
+  function lineGraph(data) {
+    return (
+      <ResponsiveLine
+        data={data}
+        margin={{ top: 50, right: 110, bottom: 50, left: 60 }}
+        xScale={{ type: 'point' }}
+        yScale={{ type: 'linear', min: 'auto', max: 'auto', stacked: false, reverse: false }}
+        axisTop={null}
+        axisRight={null}
+        axisBottom={{
+          orient: 'bottom',
+          tickSize: 5,
+          tickPadding: 5,
+          tickRotation: 0,
+          legend: 'Days',
+          legendOffset: 36,
+          legendPosition: 'middle'
+        }}
+        axisLeft={{
+          orient: 'left',
+          tickSize: 5,
+          tickPadding: 5,
+          tickRotation: 0,
+          legend: 'Average Sentiment',
+          legendOffset: -55,
+          legendPosition: 'middle'
+        }}
+        colors={{ scheme: 'nivo' }}
+        pointSize={10}
+        pointColor={{ theme: 'background' }}
+        pointBorderWidth={2}
+        pointBorderColor={{ from: 'serieColor' }}
+        pointLabel="y"
+        pointLabelYOffset={-12}
+        useMesh={true}
+        legends={[
+          {
+            anchor: 'bottom-right',
+            direction: 'column',
+            justify: false,
+            translateX: 100,
+            translateY: 0,
+            itemsSpacing: 0,
+            itemDirection: 'left-to-right',
+            itemWidth: 80,
+            itemHeight: 20,
+            itemOpacity: 0.75,
+            symbolSize: 12,
+            symbolShape: 'circle',
+            symbolBorderColor: 'rgba(0, 0, 0, .5)',
+            effects: [
+              {
+                on: 'hover',
+                style: {
+                  itemBackground: 'rgba(0, 0, 0, .03)',
+                  itemOpacity: 1
+                }
+              }
+            ]
+          }
+        ]}
+      />
+    );
+  }
+
+
+
   const spacer = <p className={classes.appBarSpacer}></p>
+
+  let finalLine;
+
+  //let results = <Typography variant="h6" className={classes.title}> Results Below </Typography>
+  let results;
+
+  if(undefFlag && undefFlag2) {
+    results = <Typography variant="h6" className={classes.title}> No Data Found for Both Searches </Typography>
+  }
+  else if(undefFlag) {
+    results =<Typography variant="h6" className={classes.title}> No Data Found for Topic 1 </Typography>
+  }
+
+  if (!compFlag) {
+    finalLine = lineGraph(soloData);
+    console.log("solo");
+  }
+  else {
+    finalLine = lineGraph(compData);
+    console.log("comp");
+  }
 
   if (error) {
     return <div> {navbar} {spacer} Error: {error.message}</div>
+  }
+
+  if (errorB) {
+    return <div> {navbar} {spacer} Error: {error.message} </div>
   }
 
   else {
     return (
       <div className={classes.content}>
         {navbar}
+        {spacer}
         {spacer}
         <DevTool control={control} />
         <br />
@@ -341,7 +451,7 @@ function Monthly() {
             style={{ width: 300 }}
             renderInput={(params) =>
               <TextField {...params}
-                label="Select Topic"
+                label="Topic"
                 variant="outlined"
                 type="text"
                 name="topic"
@@ -358,30 +468,49 @@ function Monthly() {
             style={{ width: 300 }}
             renderInput={(params) =>
               <TextField {...params}
-                label="Select Topic for Comparison"
+                label="Topic for Comparison (Optional)"
                 variant="outlined"
                 type="text"
                 name="topicB"
                 error={!!errors.topicB}
+                inputRef={register({ required: false })}
+              />
+            }
+          />
+          <br />
+          <Autocomplete
+            id="year-box"
+            options={yearOptions}
+            getOptionLabel={(option) => option.year}
+            style={{ width: 300 }}
+            renderInput={(params) =>
+              <TextField {...params}
+                id="outlined-basic"
+                label="Year"
+                variant="outlined"
+                type="text"
+                name="year"
+                style={{ width: 300 }}
+                error={!!errors.year}
                 inputRef={register({ required: true })}
               />
             }
           />
           <br />
           <Autocomplete
-            id="range-box"
-            options={rangeOptions}
-            getOptionLabel={(option) => option.range}
+            id="month-box"
+            options={monthOptions}
+            getOptionLabel={(option) => option.month}
             style={{ width: 300 }}
             renderInput={(params) =>
               <TextField {...params}
                 id="outlined-basic"
-                label="Select Range"
+                label="Month"
                 variant="outlined"
                 type="text"
-                name="range"
+                name="month"
                 style={{ width: 300 }}
-                error={!!errors.range}
+                error={!!errors.year}
                 inputRef={register({ required: true })}
               />
             }
@@ -392,14 +521,17 @@ function Monthly() {
             size="medium"
             color="primary"
             type="submit"
-            disabled={!isLoaded}
+            disabled={!isLoaded || !isBLoaded}
             onClick={handleSearch}
-          > 
-          <TrendingUpIcon fontSize="large"/>
+          >
+            <TrendingUpIcon fontSize="large" />
           </IconButton>
         </form>
         <br />
-        {lineGraph}
+        {results}
+        <Container className={classes.content2}>
+          {finalLine}
+        </Container>
         <main className={classes.content}>
         </main>
       </div>
