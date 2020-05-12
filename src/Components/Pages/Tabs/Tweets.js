@@ -208,7 +208,7 @@ function Tweets() {
       <div className={classes.content}>
         {navbar}
         {spacer}
-        <DevTool control={control} />
+        {/* <DevTool control={control} /> */}
         <br />
         <form onSubmit={handleSubmit((onSubmit) => { })}>
           <Autocomplete
