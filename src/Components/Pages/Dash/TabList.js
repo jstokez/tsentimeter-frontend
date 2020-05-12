@@ -47,7 +47,7 @@ export default function TabList(props) {
       <ListItemIcon>
         <TwitterIcon />
       </ListItemIcon>
-      <ListItemText primary="Real Tweets" />
+      <ListItemText primary="Random Tweets" />
     </ListItem>
   </List>
 );

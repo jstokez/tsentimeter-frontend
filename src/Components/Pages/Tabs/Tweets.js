@@ -172,7 +172,7 @@ function Tweets() {
           />
         </IconButton>
         <Typography variant="h6" className={classes.title}>
-          Real Tweets
+          Random Tweets
         </Typography>
       </Toolbar>
     </AppBar>
@@ -269,10 +269,11 @@ function Tweets() {
             size="medium"
             color="primary"
             type="submit"
-            disabled={!!errors.sentiment || !!errors.topic || !!errors.count || !isLoaded}
+            disables={!isLoaded}
+            // disabled={!!errors.sentiment || !!errors.topic || !!errors.count || !isLoaded}
             onClick={handleSearch}
-          >
-            <SearchIcon />
+          > 
+          <SearchIcon fontSize="large"/>
           </IconButton>
         </form>
         <br />
