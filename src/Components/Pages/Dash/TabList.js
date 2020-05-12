@@ -11,7 +11,7 @@ import List from '@material-ui/core/List';
 export default function TabList(props) {
   // this should just stay at home as home is hot topics
   const hotHandler = () => {
-    props.history.push("/")
+    props.history.push("/hot")
   }
   // this should take you to the trends tab
   const trendHandler = () => {

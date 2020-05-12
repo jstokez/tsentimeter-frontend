@@ -69,6 +69,14 @@ const sentimentOptions = [
   { sentiment: "Negative" }
 ]
 
+const countOptions = [
+  { count: "10" },
+  { count: "25" },
+  { count: "50" },
+  { count: "75" },
+  { count: "100" },
+]
+
 function Tweets() {
 
   const classes = useStyles();
@@ -228,15 +236,23 @@ function Tweets() {
             }
           />
           <br />
-          <TextField
-            id="outlined-basic"
-            label="Tweet Count"
-            variant="outlined"
-            type="number"
-            name="count"
+          <Autocomplete
+            id="count-box"
+            options={countOptions}
+            getOptionLabel={(option) => option.count}
             style={{ width: 300 }}
-            error={!!errors.count}
-            inputRef={register({ required: true })}
+            renderInput={(params) =>
+              <TextField {...params}
+                id="outlined-basic"
+                label="Tweet Count"
+                variant="outlined"
+                type="text"
+                name="count"
+                style={{ width: 300 }}
+                error={!!errors.count}
+                inputRef={register({ required: true })}
+              />
+            }
           />
           <br />
           <IconButton
