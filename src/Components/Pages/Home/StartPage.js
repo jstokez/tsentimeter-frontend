@@ -16,6 +16,18 @@ import { useHistory } from 'react-router-dom';
 import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
 import StartPage from '../Home/StartPage';
 import ArrowBackIosIcon from '@material-ui/icons/ArrowBackIos';
+import { Grid, Container } from '@material-ui/core';
+import Avatar from '@material-ui/core/Avatar';
+
+import Card from '@material-ui/core/Card';
+import CardActionArea from '@material-ui/core/CardActionArea';
+import CardActions from '@material-ui/core/CardActions';
+import CardContent from '@material-ui/core/CardContent';
+import CardMedia from '@material-ui/core/CardMedia';
+import Button from '@material-ui/core/Button';
+import Typography from '@material-ui/core/Typography';
+
+import { SocialIcon } from 'react-social-icons';
 
 const apiService = new ApiService();
 const drawerWidth = 240;
@@ -40,7 +52,7 @@ const useStyles = makeStyles((theme) => ({
     appBarSpacer: theme.mixins.toolbar,
     content: {
         flexGrow: 1,
-        height: '55vh',
+        height: '45vh',
         overflow: 'visible',
         display: 'flex',
         alignItems: 'center',
@@ -52,6 +64,12 @@ const useStyles = makeStyles((theme) => ({
         alignItems: 'center',
         justifyContent: 'center',
     },
+    media: {
+        height: 140,
+      },
+    card: {
+        maxWidth: 345
+    }
 }));
 
 function App() {
@@ -117,6 +135,49 @@ function App() {
         </AppBar>
     )
 
+    function TeamCard () {
+        return (
+            <Card className={classes.card}>
+                <CardActionArea>
+                    <CardMedia
+                    className={classes.media}
+                    image="/public/images/andrew.jpg"
+                    title="Contemplative Reptile"
+                    />
+                    <CardContent>
+                    <Typography gutterBottom variant="h5" component="h2">
+                        Andrew Annestrand
+                    </Typography>
+                    <Typography variant="body2" color="textSecondary" component="p">
+                       
+                    </Typography>
+                    </CardContent>
+                </CardActionArea>
+                <CardActions>
+                    <SocialIcon url="http://twitter.com/jaketrent" />
+                    <SocialIcon url="http://github.com/jaketrent" />
+                    <SocialIcon url="http://linkedin.com/jaketrent" />
+                </CardActions>
+            </Card>
+        )
+    }
+
+    function TeamRow() {
+        return (
+          <React.Fragment>
+            <Grid item xs={3}>
+                <TeamCard />
+            </Grid>
+            <Grid item xs={3}>
+                <TeamCard />
+            </Grid>
+            <Grid item xs={3}>
+                <TeamCard />
+            </Grid>
+          </React.Fragment>
+        );
+      }    
+
     const spacer = <p className={classes.appBarSpacer}></p>
 
     if (error) {
@@ -129,14 +190,23 @@ function App() {
                 {navbar}
                 {spacer}
                 <h1>
-                    Deep Sad 3.0
+                    About us
                 </h1>
                 {spacer}
                 <h4>We are currently working on the About Page. Here's a random tweet about Biden instead!</h4>
+
+                <Grid container spacing={6}>
+                    <Grid className={classes.content} container item xs={12} spacing={3}>
+                        <TeamRow />
+                    </Grid>
+                    <Grid className={classes.content} container item xs={12} spacing={3}>
+                        <TeamRow />
+                    </Grid>
+                </Grid>
                 {spacer}
-                <main className={classes.content}>
+                {/* <main className={classes.content}>
                     <TwitterTweetEmbed tweetId={bidenTweet.tweet_id} />
-                </main>
+                </main> */}
                 {/* <p> This is a test {testTweet.map((item, i) =>
                     <TwitterTweetEmbed key={i} tweetId={item} />)}
                 </p> */}
