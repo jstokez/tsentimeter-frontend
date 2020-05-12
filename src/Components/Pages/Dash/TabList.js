@@ -4,18 +4,24 @@ import ListItemIcon from '@material-ui/core/ListItemIcon';
 import ListItemText from '@material-ui/core/ListItemText';
 import TimelineIcon from '@material-ui/icons/Timeline';
 import TwitterIcon from '@material-ui/icons/Twitter';
+
+import WbSunnyIcon from '@material-ui/icons/WbSunny';
 import WhatshotIcon from '@material-ui/icons/Whatshot';
 import List from '@material-ui/core/List';
 //import { useHistory } from 'react-router-dom';
 
 export default function TabList(props) {
-  // this should just stay at home as home is hot topics
-  const hotHandler = () => {
-    props.history.push("/hot")
+
+  const yearlyHandler = () => {
+    props.history.push("/yearly")
   }
-  // this should take you to the trends tab
-  const trendHandler = () => {
-    props.history.push("/trends")
+
+  const monthlyHandler = () => {
+    props.history.push("/monthly")
+  }
+
+  const dailyHandler = () => {
+    props.history.push("/daily")
   }
 
   const tweetHandler = () => {
@@ -24,31 +30,39 @@ export default function TabList(props) {
 
 
   return (
-  <List>
-    <ListItem button
-      onClick = {hotHandler}
-    >
-      <ListItemIcon>
-        <WhatshotIcon />
-      </ListItemIcon>
-      <ListItemText primary="Hot Topics" />
-    </ListItem>
-    <ListItem button
-      onClick = {trendHandler}
-    >
-      <ListItemIcon>
-        <TimelineIcon />
-      </ListItemIcon>
-      <ListItemText primary="Trends Over Time" />
-    </ListItem>
-    <ListItem button
-      onClick = {tweetHandler}
-    >
-      <ListItemIcon>
-        <TwitterIcon />
-      </ListItemIcon>
-      <ListItemText primary="Random Tweets" />
-    </ListItem>
-  </List>
-);
-  };
+    <List>
+      <ListItem button
+        onClick={yearlyHandler}
+      >
+        <ListItemIcon>
+          <WbSunnyIcon />
+        </ListItemIcon>
+        <ListItemText primary="Yearly Trends" />
+      </ListItem>
+      <ListItem button
+        onClick={monthlyHandler}
+      >
+        <ListItemIcon>
+          <TimelineIcon />
+        </ListItemIcon>
+        <ListItemText primary="Monthly Trends" />
+      </ListItem>
+      <ListItem button
+        onClick={dailyHandler}
+      >
+        <ListItemIcon>
+          <WhatshotIcon />
+        </ListItemIcon>
+        <ListItemText primary="Daily Trends" />
+      </ListItem>
+      <ListItem button
+        onClick={tweetHandler}
+      >
+        <ListItemIcon>
+          <TwitterIcon />
+        </ListItemIcon>
+        <ListItemText primary="Random Tweets" />
+      </ListItem>
+    </List>
+  );
+};

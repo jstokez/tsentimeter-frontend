@@ -4,9 +4,10 @@ import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
 import 'bootstrap/dist/css/bootstrap.css';
 import Dashboard from '../Pages/Dash/Dashboard';
 import StartPage from '../Pages/Home/StartPage';
-import Trends from '../Pages/Tabs/Trends';
+import Monthly from '../Pages/Tabs/Monthly';
+import Daily from '../Pages/Tabs/Daily';
 import Tweets from '../Pages/Tabs/Tweets';
-import Hot from '../Pages/Tabs/Hot';
+import Yearly from '../Pages/Tabs/Yearly';
 
 function App() {
   return (
@@ -15,8 +16,9 @@ function App() {
         <Switch>
           <Route path="/" exact component={Dashboard} />
           <Route path="/about" exact component={StartPage} />
-          <Route path="/trends" exact component={Trends} />
-          <Route path="/hot" exact component={Hot} />
+          <Route path="/monthly" exact component={Monthly} />
+          <Route path="/daily" exact component={Daily} />
+          <Route path="/yearly" exact component={Yearly} />
           <Route path="/tweets" exact component={Tweets} />
         </Switch>
       </div>

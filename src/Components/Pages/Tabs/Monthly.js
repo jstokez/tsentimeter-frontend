@@ -4,13 +4,11 @@ import ApiService from '../../../api/ApiService';
 import IconButton from '@material-ui/core/IconButton';
 import clsx from 'clsx';
 import { makeStyles } from '@material-ui/core/styles';
-
 import AppBar from '@material-ui/core/AppBar';
 import Toolbar from '@material-ui/core/Toolbar';
 import Typography from '@material-ui/core/Typography';
 import twit from '../Dash/twittrends_icon.png';
 import { useHistory } from 'react-router-dom';
-import SearchIcon from '@material-ui/icons/Search';
 import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
 import StartPage from '../Home/StartPage';
 import ArrowBackIosIcon from '@material-ui/icons/ArrowBackIos';
@@ -19,9 +17,8 @@ import Autocomplete from '@material-ui/lab/Autocomplete';
 import { useForm } from 'react-hook-form';
 import { DevTool } from 'react-hook-form-devtools'
 import { ResponsiveLine } from '@nivo/line';
-
+import TrendingUpIcon from '@material-ui/icons/TrendingUp';
 const apiService = new ApiService();
-const drawerWidth = 240;
 
 const useStyles = makeStyles((theme) => ({
   root: {
@@ -65,17 +62,16 @@ const topicOptions = [
   { topic: "Biden" }
 ]
 
-const sentimentOptions = [
-  { sentiment: "Positive" },
-  { sentiment: "Negative" }
+const topicBOptions = [
+  { topic: "Trump" },
+  { topic: "Biden" },
+  { topic: "None" }
 ]
 
-const countOptions = [
-  { count: "10" },
-  { count: "25" },
-  { count: "50" },
-  { count: "75" },
-  { count: "100" },
+const rangeOptions = [
+  { range: "Yearly" },
+  { range: "Monthly" },
+  { range: "Hourly" },
 ]
 
   // Template data for variable line graph
@@ -252,7 +248,7 @@ const countOptions = [
       ]}
     />
 
-function Trends() {
+function Monthly() {
 
   const classes = useStyles();
   const history = useHistory();
@@ -267,8 +263,11 @@ function Trends() {
     reValidateMode: 'onChange',
     defaultValues: {
       topic: "",
-      sentiment: "",
-      count: ""
+      topicB: "",
+      range: "",
+      year: "",
+      month: "",
+      day: ""
     }
   })
 
@@ -281,20 +280,13 @@ function Trends() {
   const handleSearch = () => {
     setTweets(["", ""])
     if (getValues().topic != "" &&
-      getValues().sentiment != "" &&
-      getValues().count != "") {
+      // getValues().topicB != "" && // removing this condition because you can compare with nothing for isolated graph
+      getValues().range != "") {
 
       setLoaded(false);
-
-      let numSentiment;
-      if (getValues().sentiment == 'Positive') {
-        numSentiment = 1;
-      }
-      else if (getValues().sentiment == 'Negative') {
-        numSentiment = 0;
-      }
-
-      apiService.getTweetsTopicSentimentCount(getValues().topic, numSentiment, getValues().count)
+      // We will need 3 differnt API calls depending on the choice of user for yearly, monthly, daily
+      // The yearly call only needs topic and year so we can handle that one first
+      apiService.getTweetsTopicYear(getValues().topic, getValues().year)
         .then(res => {
           const senti = res.data['sentiments'];
           setTweets(senti);
@@ -306,8 +298,6 @@ function Trends() {
           setError(error);
         })
     }
-
-
   }
 
   const navbar = (
@@ -324,7 +314,7 @@ function Trends() {
           />
         </IconButton>
         <Typography variant="h6" className={classes.title}>
-          Hot Topics
+          Monthly Trends
         </Typography>
       </Toolbar>
     </AppBar>
@@ -341,6 +331,7 @@ function Trends() {
       <div className={classes.content}>
         {navbar}
         {spacer}
+        <DevTool control={control} />
         <br />
         <form onSubmit={handleSubmit((onSubmit) => { })}>
           <Autocomplete
@@ -361,36 +352,36 @@ function Trends() {
           />
           <br />
           <Autocomplete
-            id="sentiment-box"
-            options={sentimentOptions}
-            getOptionLabel={(option) => option.sentiment}
+            id="topicB-box"
+            options={topicBOptions}
+            getOptionLabel={(option) => option.topic}
             style={{ width: 300 }}
             renderInput={(params) =>
               <TextField {...params}
-                label="Select Sentiment"
+                label="Select Topic for Comparison"
                 variant="outlined"
                 type="text"
-                name="sentiment"
-                error={!!errors.sentiment}
+                name="topicB"
+                error={!!errors.topicB}
                 inputRef={register({ required: true })}
               />
             }
           />
           <br />
           <Autocomplete
-            id="count-box"
-            options={countOptions}
-            getOptionLabel={(option) => option.count}
+            id="range-box"
+            options={rangeOptions}
+            getOptionLabel={(option) => option.range}
             style={{ width: 300 }}
             renderInput={(params) =>
               <TextField {...params}
                 id="outlined-basic"
-                label="Tweet Count"
+                label="Select Range"
                 variant="outlined"
                 type="text"
-                name="count"
+                name="range"
                 style={{ width: 300 }}
-                error={!!errors.count}
+                error={!!errors.range}
                 inputRef={register({ required: true })}
               />
             }
@@ -404,7 +395,7 @@ function Trends() {
             disabled={!isLoaded}
             onClick={handleSearch}
           > 
-          <SearchIcon fontSize="large"/>
+          <TrendingUpIcon fontSize="large"/>
           </IconButton>
         </form>
         <br />
@@ -417,4 +408,4 @@ function Trends() {
   }
 }
 
-export default Trends;
+export default Monthly;
