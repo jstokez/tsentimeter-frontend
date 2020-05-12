@@ -78,7 +78,6 @@ const topicOptions = [
 const topicBOptions = [
   { topic: "Trump" },
   { topic: "Biden" },
-  { topic: "None" }
 ]
 
 const yearOptions = [
@@ -134,8 +133,11 @@ function Yearly() {
   const history = useHistory();
 
   const [isLoaded, setLoaded] = useState(true);
+  const [isBLoaded, setBLoaded] = useState(true);
   const [error, setError] = useState(null);
+  const [errorB, setBError] = useState(null);
   const [tweets, setTweets] = useState(defTweet);
+  const [tweetsB, setBTweets] = useState(defTweet);
 
   //remove handleSubmit
   const { register, handleSubmit, errors, reset, control, getValues } = useForm({
@@ -155,7 +157,8 @@ function Yearly() {
   }
 
   const handleSearch = () => {
-    setTweets(defTweet)
+    setTweets(defTweet);
+    setBTweets(defTweet);
     if (getValues().topic != "" &&
       // getValues().topicB != "" && // removing this condition because you can compare with nothing for isolated graph
       getValues().year != "") {
@@ -190,6 +193,41 @@ function Yearly() {
           setError(error);
         })
     }
+    // This is for handling the additional topic if wanted (not required)
+    if (getValues().topicB != "" && getValues().year != "") {
+      setBLoaded(false);
+      // For yearly, you will need to do an API call for each one Lets do one at a time
+      apiService.getTweetsTopicYear(getValues().topicB, getValues().year)
+        .then(res => {
+          const senti = res.data['sentiments'];
+          //we will also be able to collect tweet count here too if needed
+          let newData = [];
+          for (let i = 0; i < senti.length; i++) {
+            newData[i] = { "x": senti[i].month, "y": senti[i].sentiment };
+          }
+
+          let dater =
+            [
+              {
+                "id": getValues().topicB,
+                "color": "hsl(60, 70%, 50%)",
+                "data": newData
+              }
+            ]
+
+          // console.log(dater)
+          setBTweets(dater);
+          setBLoaded(true);
+          setBError(null);
+        })
+        .catch(error => {
+          setBLoaded(true);
+          setBError(error);
+        })
+  }
+
+
+
   }
 
   const navbar = (
@@ -218,6 +256,10 @@ function Yearly() {
 
   if (error) {
     return <div> {navbar} {spacer} Error: {error.message}</div>
+  }
+
+  if(errorB) {
+    return <div> {navbar} {spacer} Error: {error.message} </div>
   }
 
   else {
@@ -257,7 +299,7 @@ function Yearly() {
                 type="text"
                 name="topicB"
                 error={!!errors.topicB}
-                inputRef={register({ required: true })}
+                inputRef={register({ required: false })}
               />
             }
           />
@@ -286,7 +328,7 @@ function Yearly() {
             size="medium"
             color="primary"
             type="submit"
-            disabled={!isLoaded}
+            disabled={!isLoaded || !isBLoaded}
             onClick={handleSearch}
           >
             <TrendingUpIcon fontSize="large" />
