@@ -86,9 +86,10 @@ function Tweets() {
   const [error, setError] = useState(null);
   const [tweets, setTweets] = useState(['', '']);
 
-  const { register, errors, handleSubmit, control, getValues } = useForm({
-    // mode: 'onChange',
-    // reValidateMode: 'onChange',
+  //remove handleSubmit
+  const { register, handleSubmit, errors, reset, control, getValues } = useForm({
+    mode: 'onChange',
+    reValidateMode: 'onChange',
     defaultValues: {
       topic: "",
       sentiment: "",
@@ -119,7 +120,7 @@ function Tweets() {
   // })
 
   const handleSearch = () => {
-    let mounted = true;
+    setTweets(["", ""])
     if (getValues().topic != "" &&
       getValues().sentiment != "" &&
       getValues().count != "") {
@@ -145,7 +146,15 @@ function Tweets() {
           setLoaded(true);
           setError(error);
         })
+
+      // {reset({
+      //     topic: "",
+      //     sentiment: "",
+      //     count: ""
+      // })
+      // }
     }
+
 
   }
 
@@ -199,7 +208,7 @@ function Tweets() {
       <div className={classes.content}>
         {navbar}
         {spacer}
-        {/* <DevTool control={control} /> */}
+        <DevTool control={control} />
         <br />
         <form onSubmit={handleSubmit((onSubmit) => { })}>
           <Autocomplete
@@ -259,6 +268,7 @@ function Tweets() {
             variant="contained"
             size="medium"
             color="primary"
+            type="submit"
             disabled={!!errors.sentiment || !!errors.topic || !!errors.count || !isLoaded}
             onClick={handleSearch}
           >
