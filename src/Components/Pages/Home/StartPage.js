@@ -17,24 +17,15 @@ import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
 import StartPage from '../Home/StartPage';
 import ArrowBackIosIcon from '@material-ui/icons/ArrowBackIos';
 import { Grid, Container } from '@material-ui/core';
-import Avatar from '@material-ui/core/Avatar';
 
-import Card from '@material-ui/core/Card';
-import CardActionArea from '@material-ui/core/CardActionArea';
-import CardActions from '@material-ui/core/CardActions';
-import CardContent from '@material-ui/core/CardContent';
-import CardMedia from '@material-ui/core/CardMedia';
-import Button from '@material-ui/core/Button';
-import Typography from '@material-ui/core/Typography';
-
-import { SocialIcon } from 'react-social-icons';
+import TeamCard from "./TeamCard.js";
 
 const apiService = new ApiService();
 const drawerWidth = 240;
 
 const useStyles = makeStyles((theme) => ({
     root: {
-        display: 'flex',
+        flexGrow: 1,
     },
     toolbar: {
         paddingRight: 24, // keep right padding when drawer closed
@@ -69,6 +60,17 @@ const useStyles = makeStyles((theme) => ({
       },
     card: {
         maxWidth: 345
+    },
+    title: {
+        color: "#3f51b5",
+        font: "400 55px/1.5 'Ubuntu', sans-serif",
+        margin: "2.5%"
+    },
+    body: {
+        marginLeft: "19%",
+        marginRight: "19%",
+        font: "400 20px/1.5 'Ubuntu', sans-serif",
+        bottomMargin: "8%"
     }
 }));
 
@@ -135,48 +137,13 @@ function App() {
         </AppBar>
     )
 
-    function TeamCard () {
-        return (
-            <Card className={classes.card}>
-                <CardActionArea>
-                    <CardMedia
-                    className={classes.media}
-                    image="/public/images/andrew.jpg"
-                    title="Contemplative Reptile"
-                    />
-                    <CardContent>
-                    <Typography gutterBottom variant="h5" component="h2">
-                        Andrew Annestrand
-                    </Typography>
-                    <Typography variant="body2" color="textSecondary" component="p">
-                       
-                    </Typography>
-                    </CardContent>
-                </CardActionArea>
-                <CardActions>
-                    <SocialIcon url="http://twitter.com/jaketrent" />
-                    <SocialIcon url="http://github.com/jaketrent" />
-                    <SocialIcon url="http://linkedin.com/jaketrent" />
-                </CardActions>
-            </Card>
-        )
-    }
 
-    function TeamRow() {
-        return (
-          <React.Fragment>
-            <Grid item xs={3}>
-                <TeamCard />
-            </Grid>
-            <Grid item xs={3}>
-                <TeamCard />
-            </Grid>
-            <Grid item xs={3}>
-                <TeamCard />
-            </Grid>
-          </React.Fragment>
-        );
-      }    
+    const teamInfo = [  {"Jacob Stokes": ["", "", ""]}, 
+                        {"Andrew Annestrand": ["https://twitter.com/AAnnestrand", "https://www.linkedin.com/in/andrew-annestrand/", "https://github.com/aannestrand", "/images/andrew.JPG"]},
+                        {"Yasira Younus": ["", "", ""]}, 
+                        {"Gavin Andrews": ["", "", ""]}, 
+                        {"Tyler Takeyama": ["", "", ""]}
+                     ] 
 
     const spacer = <p className={classes.appBarSpacer}></p>
 
@@ -186,30 +153,33 @@ function App() {
         return <div> {navbar} {spacer} Loading...</div>
     } else {
         return (
-            <div >
+            <div className={classes.root}>
                 {navbar}
                 {spacer}
-                <h1>
+                <h1 className={classes.title}>
                     About us
                 </h1>
-                {spacer}
-                <h4>We are currently working on the About Page. Here's a random tweet about Biden instead!</h4>
+                <p className={classes.body}>
+                    This is a project created for Data Science Principles course at the University of Texas. 
+                    We are all rising seniors majoring in ECE. Please reach out with any questons regarding the website.
+                </p>
 
-                <Grid container spacing={6}>
-                    <Grid className={classes.content} container item xs={12} spacing={3}>
-                        <TeamRow />
+                <Container>
+                    <Grid container spacing={1}>
+                        <Grid container item spacing={3}>
+                            {teamInfo.slice(0,3).map((item, key) =>
+                                <TeamCard info={item} />
+                            )}      
+                        </Grid>
+                        <Grid container item spacing={3}>
+                            {teamInfo.slice(3,5).map((item, key) =>
+                                <TeamCard info={item} />
+                            )}      
+                        </Grid>
                     </Grid>
-                    <Grid className={classes.content} container item xs={12} spacing={3}>
-                        <TeamRow />
-                    </Grid>
-                </Grid>
+                </Container>
+
                 {spacer}
-                {/* <main className={classes.content}>
-                    <TwitterTweetEmbed tweetId={bidenTweet.tweet_id} />
-                </main> */}
-                {/* <p> This is a test {testTweet.map((item, i) =>
-                    <TwitterTweetEmbed key={i} tweetId={item} />)}
-                </p> */}
             </div>
         );
     }
