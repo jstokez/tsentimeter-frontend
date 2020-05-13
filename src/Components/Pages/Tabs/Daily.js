@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { TwitterTweetEmbed } from 'react-twitter-embed';
 import ApiService from '../../../api/ApiService';
 import IconButton from '@material-ui/core/IconButton';
 import clsx from 'clsx';
@@ -9,8 +8,6 @@ import Toolbar from '@material-ui/core/Toolbar';
 import Typography from '@material-ui/core/Typography';
 import twit from '../Dash/twittrends_icon.png';
 import { useHistory } from 'react-router-dom';
-import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
-import StartPage from '../Home/StartPage';
 import ArrowBackIosIcon from '@material-ui/icons/ArrowBackIos';
 import TextField from '@material-ui/core/TextField';
 import Autocomplete from '@material-ui/lab/Autocomplete';
@@ -19,6 +16,14 @@ import { DevTool } from 'react-hook-form-devtools'
 import Container from '@material-ui/core/Container';
 import { ResponsiveLine } from '@nivo/line';
 import TrendingUpIcon from '@material-ui/icons/TrendingUp';
+import Grid from '@material-ui/core/Grid';
+import 'date-fns';
+import DateFnsUtils from '@date-io/date-fns';
+import {
+  KeyboardDatePicker,
+  MuiPickersUtilsProvider,
+} from '@material-ui/pickers';
+
 const apiService = new ApiService();
 
 const useStyles = makeStyles((theme) => ({
@@ -79,38 +84,8 @@ const topicBOptions = [
   { topic: "Biden" },
 ]
 
-const yearOptions = [
-  { year: "2020" }
-]
-
-// Template data for variable data, good for debugging
-const deta = [
-  {
-    "id": "Trump",
-    "color": "hsl(60, 70%, 50%)",
-    "data": [
-      {
-        "x": "Apr",
-        "y": 0.44
-      },
-      {
-        "x": "May",
-        "y": 0.66
-      }
-    ]
-  },
-  {
-    "id": "france",
-    "color": "hsl(169, 70%, 50%)",
-    "data": [
-      {
-        "x": "others",
-        "y": 231
-      }
-    ]
-  }
-]
-
+const monthNames = ["Jan", "Feb", "Mar", "Apr", 
+"May", "Jun", "Jul", "Aug", "Sep", "Oct","Nov","Dec"];
 
 const defTweet =
 {
@@ -136,6 +111,29 @@ const defTweet2 =
   ]
 }
 
+const undefTweet =
+{
+  "id": "No Topic",
+  "color": "hsl(106, 70%, 50%)",
+  "data": [
+    {
+      "x": "No Data for that Period",
+      "y": 0
+    }
+  ]
+}
+
+const undefTweet2 =
+{
+  "id": "No 2nd Topic",
+  "color": "hsl(106, 70%, 50%)",
+  "data": [
+    {
+      "x": "No Data for that Period",
+      "y": 0
+    }
+  ]
+}
 
 function Daily() {
 
@@ -144,12 +142,19 @@ function Daily() {
 
   const [isLoaded, setLoaded] = useState(true);
   const [isBLoaded, setBLoaded] = useState(true);
+
   const [error, setError] = useState(null);
   const [errorB, setBError] = useState(null);
+
   const [tweets, setTweets] = useState(defTweet);
   const [tweetsB, setBTweets] = useState(defTweet2);
 
   const [compFlag, setCompFlag] = useState(false);
+
+  const [undefFlag, setUndefFlag] = useState(false);
+  const [undefFlag2, setUndefFlag2] = useState(true);
+
+  const [selectedDate, setSelectedDate] = useState(new Date('2020-05-12T21:11:54'));
 
   const compData = [tweets, tweetsB];
   const soloData = [tweets];
@@ -161,9 +166,16 @@ function Daily() {
     defaultValues: {
       topic: "",
       topicB: "",
-      year: "",
+      date: "",
     }
   })
+
+  const handleDateChange = (date) => {
+    setSelectedDate(date);
+    // console.log(date.getFullYear())
+    // console.log(date.getDate())
+    // console.log(monthNames[date.getMonth()])
+  };
 
   const onSubmit = data => console.log(data);
 
@@ -172,39 +184,53 @@ function Daily() {
   }
 
   const handleSearch = () => {
-    console.log(typeof getValues().topicB)
+
+    let day = selectedDate.getDate();
+    let month = monthNames[selectedDate.getMonth()];
+    let year = selectedDate.getFullYear();
+
+    // console.log(typeof getValues().topicB)
     if (getValues().topicB == "") {
       setCompFlag(false);
+      setUndefFlag2(false);
     }
     else {
       setCompFlag(true);
+      setUndefFlag2(true);
     }
 
     setTweets(defTweet);
     setBTweets(defTweet2);
     if (getValues().topic !== "" &&
       // getValues().topicB !== "" && // removing this condition because you can compare with nothing for isolated graph
-      getValues().year !== "") {
+      getValues().date !== "") {
 
       setLoaded(false);
-      // For yearly, you will need to do an API call for each one Lets do one at a time
-      apiService.getTweetsTopicYear(getValues().topic, getValues().year)
+      // need to parse out input to get desired call
+      apiService.getTweetsTopicDay(getValues().topic, year, month, day)
         .then(res => {
           const senti = res.data['sentiments'];
           //we will also be able to collect tweet count here too if needed
-          let newData = [];
-          for (let i = 0; i < senti.length; i++) {
-            newData[i] = { "x": senti[i].month, "y": senti[i].sentiment };
+          console.log(typeof senti[0])
+          let dater;
+          if (senti[0] !== undefined) {
+            setUndefFlag(false);
+            let newData = [];
+            for (let i = 0; i < senti.length; i++) {
+              newData[i] = { "x": senti[i].hour, "y": senti[i].sentiment };
+            }
+            dater =
+            {
+              "id": getValues().topic,
+              "color": "hsl(10, 70%, 50%)",
+              "data": newData
+            }
           }
-
-          let dater =
-
-          {
-            "id": getValues().topic,
-            "color": "hsl(161, 70%, 50%)",
-            "data": newData
+          // is undefined, no data
+          else {
+            dater = undefTweet;
+            setUndefFlag(true);
           }
-
 
           // console.log(dater)
           setTweets(dater);
@@ -217,25 +243,34 @@ function Daily() {
         })
     }
     // This is for handling the additional topic if wanted (not required)
-    if (getValues().topicB !== "" && getValues().year !== "") {
+    if (getValues().topicB !== "" && getValues().date !== "") {
 
       setBLoaded(false);
       // For yearly, you will need to do an API call for each one Lets do one at a time
-      apiService.getTweetsTopicYear(getValues().topicB, getValues().year)
+      apiService.getTweetsTopicDay(getValues().topicB, year, month, day)
         .then(res => {
           const senti = res.data['sentiments'];
           //we will also be able to collect tweet count here too if needed
-          let newDataB = [];
-          for (let i = 0; i < senti.length; i++) {
-            newDataB[i] = { "x": senti[i].month, "y": senti[i].sentiment };
+          let daterB;
+          if (senti[0] !== undefined) {
+            setUndefFlag2(false);
+            let newDataB = [];
+            for (let i = 0; i < senti.length; i++) {
+              newDataB[i] = { "x": senti[i].hour, "y": senti[i].sentiment };
+            }
+
+            daterB =
+
+            {
+              "id": getValues().topicB,
+              "color": "hsl(202, 70%, 50%)",
+              "data": newDataB
+            }
           }
-
-          let daterB =
-
-          {
-            "id": getValues().topicB,
-            "color": "hsl(106, 70%, 50%)",
-            "data": newDataB
+          // is undef, no data
+          else {
+            daterB = undefTweet2
+            setUndefFlag2(true);
           }
 
           //  console.log(daterB)
@@ -252,7 +287,6 @@ function Daily() {
 
 
   }
-
   const navbar = (
     <AppBar className={clsx(classes.appBar)}>
       <Toolbar className={classes.toolbar}>
@@ -267,7 +301,7 @@ function Daily() {
           />
         </IconButton>
         <Typography variant="h6" className={classes.title}>
-          Daily Trends
+          Daily Trends by Hour
         </Typography>
       </Toolbar>
     </AppBar>
@@ -287,7 +321,7 @@ function Daily() {
           tickSize: 5,
           tickPadding: 5,
           tickRotation: 0,
-          legend: 'Months',
+          legend: 'Hour',
           legendOffset: 36,
           legendPosition: 'middle'
         }}
@@ -300,7 +334,7 @@ function Daily() {
           legendOffset: -55,
           legendPosition: 'middle'
         }}
-        colors={{ scheme: 'nivo' }}
+        colors={{ scheme: 'accent' }}
         pointSize={10}
         pointColor={{ theme: 'background' }}
         pointBorderWidth={2}
@@ -343,8 +377,16 @@ function Daily() {
   const spacer = <p className={classes.appBarSpacer}></p>
 
   let finalLine;
+  let results;
 
-  if(!compFlag) {
+  if(undefFlag && undefFlag2) {
+    results = <Typography variant="h6" className={classes.title}> No Data Found for Both Searches </Typography>
+  }
+  else if(undefFlag) {
+    results = <Typography variant="h6" className={classes.title}> No Data Found for Topic 1 </Typography>
+  }
+
+  if (!compFlag) {
     finalLine = lineGraph(soloData);
     console.log("solo");
   }
@@ -366,8 +408,25 @@ function Daily() {
       <div className={classes.content}>
         {navbar}
         {spacer}
-        <DevTool control={control} />
-        <br />
+        <MuiPickersUtilsProvider utils={DateFnsUtils}>
+          <Grid container justify="space-around">
+            <KeyboardDatePicker
+              disableToolbar
+              variant="inline"
+              format="MM/dd/yyyy"
+              margin="normal"
+              id="date-picker-inline"
+              label="Select a day to analyze"
+              value={selectedDate}
+              onChange={handleDateChange}
+              KeyboardButtonProps={{
+                'aria-label': 'change date',
+              }}
+            />
+          </Grid>
+        </MuiPickersUtilsProvider>
+        <br/>
+        {/* <DevTool control={control} /> */}
         <form onSubmit={handleSubmit((onSubmit) => { })}>
           <Autocomplete
             id="topic-box"
@@ -403,25 +462,6 @@ function Daily() {
             }
           />
           <br />
-          <Autocomplete
-            id="year-box"
-            options={yearOptions}
-            getOptionLabel={(option) => option.year}
-            style={{ width: 300 }}
-            renderInput={(params) =>
-              <TextField {...params}
-                id="outlined-basic"
-                label="Year"
-                variant="outlined"
-                type="text"
-                name="year"
-                style={{ width: 300 }}
-                error={!!errors.year}
-                inputRef={register({ required: true })}
-              />
-            }
-          />
-          <br />
           <IconButton
             variant="contained"
             size="medium"
@@ -433,7 +473,7 @@ function Daily() {
             <TrendingUpIcon fontSize="large" />
           </IconButton>
         </form>
-        <br />
+        {results}
         <Container className={classes.content2}>
           {finalLine}
         </Container>

@@ -66,6 +66,28 @@ const useStyles = makeStyles((theme) => ({
       duration: theme.transitions.duration.leavingScreen,
     }),
   },
+  twitblue: {
+    backgroundColor: "#1DA1F2",
+    color: 'white',
+    height: '10%',
+  },
+  white: {
+    backgroundColor: "white",
+    color: 'white',
+    height: '50%',
+  },
+  twitgrey: {
+    backgroundColor: "#E1E8ED",
+    height: "84%",
+  },
+  twitgreyMini: {
+    backgroundColor: "#E1E8ED",
+    height: "20%",
+  },
+  twitgreyFull: {
+    backgroundColor: "#E1E8ED",
+    height: "100%",
+  },
   appBarShift: {
     marginLeft: drawerWidth,
     width: `calc(100% - ${drawerWidth}px)`,
@@ -113,12 +135,21 @@ const useStyles = makeStyles((theme) => ({
     paddingTop: theme.spacing(4),
     paddingBottom: theme.spacing(4),
   },
+
+  footer: {
+    clear: 'both',
+    position: 'relative',
+    height: '200px',
+    marginTop: '-1100px',
+  },
+
   paper: {
     padding: theme.spacing(2),
     display: 'flex',
     overflow: 'auto',
     flexDirection: 'column',
   },
+
   fixedHeight: {
     height: 240,
   },
@@ -511,7 +542,7 @@ export default function Dashboard() {
         }
       ]}
     />
-
+  const spacer = <p className={classes.appBarSpacer}></p>
 
   return (
     <div className={classes.root}>
@@ -560,8 +591,44 @@ export default function Dashboard() {
         <div className={classes.appBarSpacer} />
         {/* main page content = Hot Topics Start */}
         {/* {Hot} */}
+        <div className={classes.twitgrey}>
+          {spacer}
+          {spacer}
+          <img
+            src={twit}
+            height="200"
+            width="200"
+          />
+          <Typography style={{ "color": "#1DA1F2" }} component="h1" variant="h2" color="initial" noWrap className={classes.title}>
+            TwitTrends
+          </Typography>
+
+          <Typography style={{ "color": "#1DA1F2" }} component="h1" variant="h5" color="initial" noWrap className={classes.title}>
+            Sentiment. Simplified.
+          </Typography>
+
+        </div>
+        <div className={classes.twitblue}></div>
+          {/* {spacer}
+          <br />
+          <br /> */}
+
+          {/* <Typography style={{minWidth: "50px", minHeight:"50px"}} component="h1" variant="h3" color="initial" noWrap className={classes.title}>
+            sentiment analysis. real tweets.
+          </Typography> */}
+
+        {/* <div className={classes.twitgreyMini}> */}
+          {/* {spacer} */}
+          {/* <Typography style={{"textAlign": "right", "color": "#1DA1F2" }} component="h1" variant="h4" color="initial" noWrap className={classes.title}>
+            expand tabs to begin
+          </Typography> */}
+        {/* </div> */}
+        <div className={classes.footer}></div>
+
+
         <Container maxWidth="lg" className={classes.container} style={{ "height": "800px" }}>
-          {lineGraph}
+          {/* {lineGraph} */}
+          {/* {Hot} */}
         </Container>
         {/* main page content = Hot Topics End */}
       </main>

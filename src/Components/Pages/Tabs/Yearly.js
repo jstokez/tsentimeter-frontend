@@ -71,12 +71,14 @@ const useStyles = makeStyles((theme) => ({
 
 const topicOptions = [
   { topic: "Trump" },
-  { topic: "Biden" }
+  { topic: "Biden" },
+  // { topic: "Quarantine" }
 ]
 
 const topicBOptions = [
   { topic: "Trump" },
   { topic: "Biden" },
+  // { topic: "Quarantine" }
 ]
 
 const yearOptions = [
@@ -268,7 +270,7 @@ function Yearly() {
           />
         </IconButton>
         <Typography variant="h6" className={classes.title}>
-          Yearly Trends
+          Yearly Trends by Month
         </Typography>
       </Toolbar>
     </AppBar>

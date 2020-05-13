@@ -331,7 +331,7 @@ function Monthly() {
           />
         </IconButton>
         <Typography variant="h6" className={classes.title}>
-          Monthly Trends
+          Monthly Trends by Day
         </Typography>
       </Toolbar>
     </AppBar>
@@ -364,7 +364,7 @@ function Monthly() {
           legendOffset: -55,
           legendPosition: 'middle'
         }}
-        colors={{ scheme: 'nivo' }}
+        colors={{ scheme: 'paired' }}
         pointSize={10}
         pointColor={{ theme: 'background' }}
         pointBorderWidth={2}
