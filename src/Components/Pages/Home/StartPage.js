@@ -161,7 +161,7 @@ function App() {
                 </h1>
                 <p className={classes.body}>
                     This is a project created for Data Science Principles course at the University of Texas. 
-                    We are all rising seniors majoring in ECE. Please reach out with any questons regarding the website.
+                    Please reach out with any questons regarding the website.
                 </p>
 
                 <Container>

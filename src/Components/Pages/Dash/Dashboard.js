@@ -27,9 +27,15 @@ import Orders from './Orders';
 import twit from './twittrends_icon.png';
 import { useHistory } from 'react-router-dom';
 import { ResponsiveLine } from '@nivo/line';
+import Card from '@material-ui/core/Card';
+import CardActions from '@material-ui/core/CardActions';
+import CardContent from '@material-ui/core/CardContent';
 
 import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
 import StartPage from '../Home/StartPage';
+
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faLaptopCode, faChartLine, faWindowRestore } from '@fortawesome/free-solid-svg-icons'
 
 function Copyright() {
   return (
@@ -51,6 +57,7 @@ const useStyles = makeStyles((theme) => ({
   },
   toolbar: {
     paddingRight: 24, // keep right padding when drawer closed
+    backgroundColor: "#fff"
   },
   toolbarIcon: {
     display: 'flex',
@@ -69,7 +76,7 @@ const useStyles = makeStyles((theme) => ({
   twitblue: {
     backgroundColor: "#1DA1F2",
     color: 'white',
-    height: '10%',
+    height: '950px',
   },
   white: {
     backgroundColor: "white",
@@ -78,7 +85,8 @@ const useStyles = makeStyles((theme) => ({
   },
   twitgrey: {
     backgroundColor: "#E1E8ED",
-    height: "84%",
+    height: "700px",
+    borderBottom: "3px solid #fff"
   },
   twitgreyMini: {
     backgroundColor: "#E1E8ED",
@@ -98,6 +106,7 @@ const useStyles = makeStyles((theme) => ({
   },
   menuButton: {
     marginRight: 36,
+    color: "rgba(0, 0, 0, 0.54)"
   },
   menuButtonHidden: {
     display: 'none',
@@ -153,6 +162,26 @@ const useStyles = makeStyles((theme) => ({
   fixedHeight: {
     height: 240,
   },
+  buttonStyle: {
+    backgroundColor: "#fff",
+    margin: "1.5%",
+    color: "rgb(29, 161, 242)"
+  },
+  cardStyle: {
+    width: "500px"
+  },
+  center: {
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center"
+  },
+  ubuntuFont: {
+    font: "400 25px/1.5 'Ubuntu', sans-serif",
+    color: "rgb(29, 161, 242)"
+  },
+  ubuntuTitleFont: {
+    font: "400 45px/1.5 'Ubuntu', sans-serif",
+  }
 }));
 
 export default function Dashboard() {
@@ -207,342 +236,11 @@ export default function Dashboard() {
     </Container>
   )
 
-  // Template data for variable line graph
-  const deta = [
-    {
-      "id": "japan",
-      "color": "hsl(60, 70%, 50%)",
-      "data": [
-        {
-          "x": "plane",
-          "y": 147
-        },
-        {
-          "x": "helicopter",
-          "y": 69
-        },
-        {
-          "x": "boat",
-          "y": 23
-        },
-        {
-          "x": "train",
-          "y": 140
-        },
-        {
-          "x": "subway",
-          "y": 26
-        },
-        {
-          "x": "bus",
-          "y": 53
-        },
-        {
-          "x": "car",
-          "y": 30
-        },
-        {
-          "x": "moto",
-          "y": 239
-        },
-        {
-          "x": "bicycle",
-          "y": 196
-        },
-        {
-          "x": "horse",
-          "y": 106
-        },
-        {
-          "x": "skateboard",
-          "y": 262
-        },
-        {
-          "x": "others",
-          "y": 273
-        }
-      ]
-    },
-    {
-      "id": "france",
-      "color": "hsl(169, 70%, 50%)",
-      "data": [
-        {
-          "x": "plane",
-          "y": 280
-        },
-        {
-          "x": "helicopter",
-          "y": 234
-        },
-        {
-          "x": "boat",
-          "y": 71
-        },
-        {
-          "x": "train",
-          "y": 60
-        },
-        {
-          "x": "subway",
-          "y": 182
-        },
-        {
-          "x": "bus",
-          "y": 81
-        },
-        {
-          "x": "car",
-          "y": 65
-        },
-        {
-          "x": "moto",
-          "y": 189
-        },
-        {
-          "x": "bicycle",
-          "y": 147
-        },
-        {
-          "x": "horse",
-          "y": 96
-        },
-        {
-          "x": "skateboard",
-          "y": 297
-        },
-        {
-          "x": "others",
-          "y": 231
-        }
-      ]
-    },
-    {
-      "id": "us",
-      "color": "hsl(335, 70%, 50%)",
-      "data": [
-        {
-          "x": "plane",
-          "y": 91
-        },
-        {
-          "x": "helicopter",
-          "y": 247
-        },
-        {
-          "x": "boat",
-          "y": 51
-        },
-        {
-          "x": "train",
-          "y": 149
-        },
-        {
-          "x": "subway",
-          "y": 111
-        },
-        {
-          "x": "bus",
-          "y": 47
-        },
-        {
-          "x": "car",
-          "y": 22
-        },
-        {
-          "x": "moto",
-          "y": 237
-        },
-        {
-          "x": "bicycle",
-          "y": 125
-        },
-        {
-          "x": "horse",
-          "y": 48
-        },
-        {
-          "x": "skateboard",
-          "y": 247
-        },
-        {
-          "x": "others",
-          "y": 178
-        }
-      ]
-    },
-    {
-      "id": "germany",
-      "color": "hsl(342, 70%, 50%)",
-      "data": [
-        {
-          "x": "plane",
-          "y": 154
-        },
-        {
-          "x": "helicopter",
-          "y": 1
-        },
-        {
-          "x": "boat",
-          "y": 192
-        },
-        {
-          "x": "train",
-          "y": 294
-        },
-        {
-          "x": "subway",
-          "y": 64
-        },
-        {
-          "x": "bus",
-          "y": 155
-        },
-        {
-          "x": "car",
-          "y": 246
-        },
-        {
-          "x": "moto",
-          "y": 123
-        },
-        {
-          "x": "bicycle",
-          "y": 190
-        },
-        {
-          "x": "horse",
-          "y": 287
-        },
-        {
-          "x": "skateboard",
-          "y": 222
-        },
-        {
-          "x": "others",
-          "y": 85
-        }
-      ]
-    },
-    {
-      "id": "norway",
-      "color": "hsl(128, 70%, 50%)",
-      "data": [
-        {
-          "x": "plane",
-          "y": 252
-        },
-        {
-          "x": "helicopter",
-          "y": 234
-        },
-        {
-          "x": "boat",
-          "y": 167
-        },
-        {
-          "x": "train",
-          "y": 152
-        },
-        {
-          "x": "subway",
-          "y": 251
-        },
-        {
-          "x": "bus",
-          "y": 152
-        },
-        {
-          "x": "car",
-          "y": 228
-        },
-        {
-          "x": "moto",
-          "y": 123
-        },
-        {
-          "x": "bicycle",
-          "y": 272
-        },
-        {
-          "x": "horse",
-          "y": 138
-        },
-        {
-          "x": "skateboard",
-          "y": 242
-        },
-        {
-          "x": "others",
-          "y": 284
-        }
-      ]
-    }
-  ]
-
-  const lineGraph =
-    <ResponsiveLine
-      data={deta}
-      margin={{ top: 50, right: 110, bottom: 50, left: 60 }}
-      xScale={{ type: 'point' }}
-      yScale={{ type: 'linear', min: 'auto', max: 'auto', stacked: true, reverse: false }}
-      axisTop={null}
-      axisRight={null}
-      axisBottom={{
-        orient: 'bottom',
-        tickSize: 5,
-        tickPadding: 5,
-        tickRotation: 0,
-        legend: 'transportation',
-        legendOffset: 36,
-        legendPosition: 'middle'
-      }}
-      axisLeft={{
-        orient: 'left',
-        tickSize: 5,
-        tickPadding: 5,
-        tickRotation: 0,
-        legend: 'count',
-        legendOffset: -40,
-        legendPosition: 'middle'
-      }}
-      colors={{ scheme: 'nivo' }}
-      pointSize={10}
-      pointColor={{ theme: 'background' }}
-      pointBorderWidth={2}
-      pointBorderColor={{ from: 'serieColor' }}
-      pointLabel="y"
-      pointLabelYOffset={-12}
-      useMesh={true}
-      legends={[
-        {
-          anchor: 'bottom-right',
-          direction: 'column',
-          justify: false,
-          translateX: 100,
-          translateY: 0,
-          itemsSpacing: 0,
-          itemDirection: 'left-to-right',
-          itemWidth: 80,
-          itemHeight: 20,
-          itemOpacity: 0.75,
-          symbolSize: 12,
-          symbolShape: 'circle',
-          symbolBorderColor: 'rgba(0, 0, 0, .5)',
-          effects: [
-            {
-              on: 'hover',
-              style: {
-                itemBackground: 'rgba(0, 0, 0, .03)',
-                itemOpacity: 1
-              }
-            }
-          ]
-        }
-      ]}
-    />
   const spacer = <p className={classes.appBarSpacer}></p>
+
+  function goToInfo() {
+    window.location = "#info";
+  }
 
   return (
     <div className={classes.root}>
@@ -567,7 +265,7 @@ export default function Dashboard() {
           </IconButton>
           <Typography component="h1" variant="h6" color="inherit" noWrap className={classes.title}>
           </Typography>
-          <IconButton onClick={handleAbout} color="inherit">
+          <IconButton style={{color: "rgba(0, 0, 0, 0.54)"}} onClick={handleAbout} color="inherit">
             <InfoOutlinedIcon />
           </IconButton>
         </Toolbar>
@@ -606,9 +304,62 @@ export default function Dashboard() {
           <Typography style={{ "color": "#1DA1F2" }} component="h1" variant="h5" color="initial" noWrap className={classes.title}>
             Sentiment. Simplified.
           </Typography>
+          <Button variant="contained" onClick={goToInfo} className={classes.buttonStyle}>Learn more</Button>
 
         </div>
-        <div className={classes.twitblue}></div>
+        <div id={"info"} className={classes.twitblue}>
+          {spacer}
+          <Typography  component="h1" variant="h3" color="initial" noWrap className={classes.ubuntuTitleFont}>
+            What does TwitTrends do?
+          </Typography>
+          {spacer}
+
+          <Grid style={{height: "75%"}} container spacing={1}>
+            <Grid container item xs={12} spacing={3}>
+              <Grid item className={classes.center} xs={6}>
+                <Card className={classes.cardStyle}>
+                  <CardContent>
+                    <Typography className={classes.ubuntuFont} color="textSecondary" gutterBottom>
+                    We pull real time and historical tweets from Twitter.com                  
+                    </Typography>
+                  </CardContent>
+                </Card>                
+              </Grid>
+              <Grid item className={classes.center} xs={6}>
+                <FontAwesomeIcon icon={faWindowRestore} size="7x"/>
+              </Grid>
+            </Grid>
+            <Grid container item xs={12} spacing={3}>
+              <Grid className={classes.center} item xs={6}>
+                <FontAwesomeIcon icon={faLaptopCode} size="7x" />
+              </Grid>
+              <Grid item className={classes.center} xs={6}>
+                <Card className={classes.cardStyle}>
+                  <CardContent>
+                    <Typography className={classes.ubuntuFont} color="textSecondary" gutterBottom>
+                    We use machine learning to score a tweet's sentiment from 0 (most negative) to 1 (most positive)                 
+                    </Typography>
+                  </CardContent>
+                </Card>  
+              </Grid>
+            </Grid>
+            <Grid container item xs={12} spacing={3}>
+              <Grid item className={classes.center} xs={6}>
+                <Card className={classes.cardStyle}>
+                  <CardContent>
+                    <Typography className={classes.ubuntuFont} color="textSecondary" gutterBottom>
+                    We display these sentimental trends on hot topics over time                 
+                    </Typography>
+                  </CardContent>
+                </Card>  
+              </Grid>
+              <Grid className={classes.center} item xs={6}>
+                <FontAwesomeIcon icon={faChartLine} size="7x" />
+              </Grid>
+            </Grid>
+          </Grid>
+
+        </div>
           {/* {spacer}
           <br />
           <br /> */}
@@ -623,13 +374,13 @@ export default function Dashboard() {
             expand tabs to begin
           </Typography> */}
         {/* </div> */}
-        <div className={classes.footer}></div>
+        {/* <div className={classes.footer}></div> */}
 
 
-        <Container maxWidth="lg" className={classes.container} style={{ "height": "800px" }}>
+        {/* <Container maxWidth="lg" className={classes.container} style={{ "height": "800px" }}> */}
           {/* {lineGraph} */}
           {/* {Hot} */}
-        </Container>
+        {/* </Container> */}
         {/* main page content = Hot Topics End */}
       </main>
     </div>
