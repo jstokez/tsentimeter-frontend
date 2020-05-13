@@ -415,7 +415,7 @@ function Monthly() {
     results = <Typography variant="h6" className={classes.title}> No Data Found for Both Searches </Typography>
   }
   else if(undefFlag) {
-    results =<Typography variant="h6" className={classes.title}> No Data Found for Topic 1 </Typography>
+    results = <Typography variant="h6" className={classes.title}> No Data Found for Topic 1 </Typography>
   }
 
   if (!compFlag) {
