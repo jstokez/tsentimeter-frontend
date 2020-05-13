@@ -57,9 +57,9 @@ function TeamCard (props) {
                 <h5>{Object.keys(info)[0]}</h5>
             </Grid>  
             <Grid className={classes.gridItemStyle} item xs={12}>
-                <SocialIcon className={classes.icons} url={info[name][0]} />
-                <SocialIcon className={classes.icons} url={info[name][1]} />
-                <SocialIcon className={classes.icons} url={info[name][2]} />
+                { info[name][0] ? <SocialIcon className={classes.icons} url={info[name][0]}/>  : <div></div>  }
+                { info[name][1] ? <SocialIcon className={classes.icons} url={info[name][1]}/>  : <div></div>  }
+                { info[name][2] ? <SocialIcon className={classes.icons} url={info[name][2]} /> : <div></div> }
             </Grid>  
         </Grid>
 

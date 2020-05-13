@@ -145,7 +145,7 @@ function App() {
                         {"Andrew Annestrand": ["https://twitter.com/AAnnestrand", "https://www.linkedin.com/in/andrew-annestrand/", "https://github.com/aannestrand", "/images/andrew.JPG"]},
                         {"Yasira Younus": ["https://twitter.com/YasiraYounus", "https://www.linkedin.com/in/yasira-younus-121086185", "https://github.com/yasirayounus", "/images/yasira.png"]}, 
                         {"Gavin Andrews": ["", "", "", ""]}, 
-                        {"Tyler Takeyama": ["", "", "", ""]}
+                        {"Tyler Takeyama": ["", "https://www.linkedin.com/in/tyler-takeyama-a42a28172/", "https://github.com/up1007", "/images/tyler.jpg"]}
                      ] 
 
     const spacer = <p className={classes.appBarSpacer}></p>
