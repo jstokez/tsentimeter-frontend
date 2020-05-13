@@ -28,6 +28,8 @@ const useStyles = makeStyles((theme) => ({
   },
   toolbar: {
     paddingRight: 24, // keep right padding when drawer closed
+    backgroundColor: "#fff",
+    color:"rgb(29, 161, 242)"
   },
   appBar: {
     zIndex: theme.zIndex.drawer + 1,
@@ -38,6 +40,7 @@ const useStyles = makeStyles((theme) => ({
   },
   menuButton: {
     marginRight: 36,
+    color: "rgba(0, 0, 0, 0.54)"
   },
   appBarSpacer: theme.mixins.toolbar,
   content: {
@@ -57,6 +60,10 @@ const useStyles = makeStyles((theme) => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  ubuntuFont: {
+    font: "400 25px/1.5 'Ubuntu', sans-serif",
+    color: "rgb(29, 161, 242)"
+  }
 }));
 
 const topicOptions = [
@@ -169,7 +176,7 @@ function Tweets() {
             width="52"
           />
         </IconButton>
-        <Typography variant="h6" className={classes.title}>
+        <Typography variant="h6" className={classes.ubuntuFont}>
           Random Tweets
         </Typography>
       </Toolbar>

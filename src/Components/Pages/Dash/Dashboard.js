@@ -164,8 +164,9 @@ const useStyles = makeStyles((theme) => ({
   },
   buttonStyle: {
     backgroundColor: "#fff",
-    margin: "1.5%",
-    color: "rgb(29, 161, 242)"
+    margin: "1%",
+    color: "rgb(29, 161, 242)",
+    font: "400 15px/1.5 'Ubuntu', sans-serif",
   },
   cardStyle: {
     width: "500px"
@@ -297,11 +298,11 @@ export default function Dashboard() {
             height="200"
             width="200"
           />
-          <Typography style={{ "color": "#1DA1F2" }} component="h1" variant="h2" color="initial" noWrap className={classes.title}>
+          <Typography style={{ "color": "#1DA1F2" }} component="h1" variant="h2" color="initial" noWrap className={classes.ubuntuTitleFont}>
             TwitTrends
           </Typography>
 
-          <Typography style={{ "color": "#1DA1F2" }} component="h1" variant="h5" color="initial" noWrap className={classes.title}>
+          <Typography style={{ "color": "#1DA1F2" }} component="h1" variant="h5" color="initial" noWrap className={classes.ubuntuFont}>
             Sentiment. Simplified.
           </Typography>
           <Button variant="contained" onClick={goToInfo} className={classes.buttonStyle}>Learn more</Button>
@@ -320,7 +321,7 @@ export default function Dashboard() {
                 <Card className={classes.cardStyle}>
                   <CardContent>
                     <Typography className={classes.ubuntuFont} color="textSecondary" gutterBottom>
-                    We pull real time and historical tweets from Twitter.com                  
+                    We pull real time and historical tweets from Twitter                  
                     </Typography>
                   </CardContent>
                 </Card>                

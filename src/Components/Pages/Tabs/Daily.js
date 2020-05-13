@@ -29,9 +29,12 @@ const apiService = new ApiService();
 const useStyles = makeStyles((theme) => ({
   root: {
     display: 'flex',
+    backgroundColor: "#E1E8ED",
   },
   toolbar: {
     paddingRight: 24, // keep right padding when drawer closed
+    backgroundColor: "#fff", 
+    color: "rgb(29, 161, 242)"
   },
   appBar: {
     zIndex: theme.zIndex.drawer + 1,
@@ -42,6 +45,7 @@ const useStyles = makeStyles((theme) => ({
   },
   menuButton: {
     marginRight: 36,
+    color: "rgba(0, 0, 0, 0.54)"
   },
   appBarSpacer: theme.mixins.toolbar,
   content: {
@@ -71,6 +75,10 @@ const useStyles = makeStyles((theme) => ({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  ubuntuFont: {
+    font: "400 25px/1.5 'Ubuntu', sans-serif",
+    color: "rgb(29, 161, 242)"
   },
 }));
 
@@ -300,7 +308,7 @@ function Daily() {
             width="52"
           />
         </IconButton>
-        <Typography variant="h6" className={classes.title}>
+        <Typography variant="h6" className={classes.ubuntuFont}>
           Daily Trends by Hour
         </Typography>
       </Toolbar>
@@ -407,6 +415,7 @@ function Daily() {
     return (
       <div className={classes.content}>
         {navbar}
+        {spacer}
         {spacer}
         <MuiPickersUtilsProvider utils={DateFnsUtils}>
           <Grid container justify="space-around">

@@ -13,23 +13,30 @@ import Typography from '@material-ui/core/Typography';
 import { SocialIcon } from 'react-social-icons';
 import { Grid, Container } from '@material-ui/core';
 
+
 const useStyles = makeStyles((theme) => ({
     media: {
         height: 200,
       },
     card: {
-        width: 345,
-        margin: "8%"
+        width: 200,
+        marginBottom:"5%"
     },
     gridItemStyle: {
         display: "flex",
         justifyContent: "center",
-        alignItems: "center"
+        alignItems: "center",
     },
     icons: {
         maxWidth: "30px",
         maxHeight: "30px",
-    }
+        margin: "1%"
+    },
+    avatarStyle: {
+        width: "150px",
+        height: "150px",
+        marginBottom: "3%"
+    },
 }));
 
 function TeamCard (props) {
@@ -41,29 +48,19 @@ function TeamCard (props) {
     console.log(name)
 
     return (
-        <Grid className={classes.gridItemStyle} xs item>
-            <Card className={classes.card}>
-                <CardActionArea>
-                    <CardMedia
-                    className={classes.media}
-                    image={info[name][3]}
-                    title="Contemplative Reptile"
-                    />
-                    <CardContent>
-                    <Typography gutterBottom variant="h5" component="h2">
-                    {Object.keys(info)[0]}
-                    </Typography>
-                    <Typography variant="body2" color="textSecondary" component="p">
-                    
-                    </Typography>
-                    </CardContent>
-                </CardActionArea>
-                <CardActions style={{display: "flex", justifyContent:"center"}}>
-                    <SocialIcon className={classes.icons} url={info[name][0]} />
-                    <SocialIcon className={classes.icons} url={info[name][1]} />
-                    <SocialIcon className={classes.icons} url={info[name][2]} />
-                </CardActions>
-            </Card>
+
+        <Grid container style={{margin: "1.5%"}} xs>
+            <Grid className={classes.gridItemStyle} item xs={12}>
+                <Avatar src={info[name][3]} className={classes.avatarStyle}></Avatar>
+            </Grid>
+            <Grid className={classes.gridItemStyle} item xs={12}>
+                <h5>{Object.keys(info)[0]}</h5>
+            </Grid>  
+            <Grid className={classes.gridItemStyle} item xs={12}>
+                <SocialIcon className={classes.icons} url={info[name][0]} />
+                <SocialIcon className={classes.icons} url={info[name][1]} />
+                <SocialIcon className={classes.icons} url={info[name][2]} />
+            </Grid>  
         </Grid>
 
     )

@@ -26,9 +26,11 @@ const drawerWidth = 240;
 const useStyles = makeStyles((theme) => ({
     root: {
         flexGrow: 1,
+        // backgroundColor: "#E1E8ED"
     },
     toolbar: {
         paddingRight: 24, // keep right padding when drawer closed
+        backgroundColor: "#fff"
     },
     appBar: {
         zIndex: theme.zIndex.drawer + 1,
@@ -39,6 +41,7 @@ const useStyles = makeStyles((theme) => ({
     },
     menuButton: {
         marginRight: 36,
+        color: "rgba(0, 0, 0, 0.54)"
     },
     appBarSpacer: theme.mixins.toolbar,
     content: {
@@ -59,10 +62,10 @@ const useStyles = makeStyles((theme) => ({
         height: 140,
       },
     card: {
-        maxWidth: 345
+        maxWidth: 345,
     },
     title: {
-        color: "#3f51b5",
+        color: "#1DA1F2",
         font: "400 55px/1.5 'Ubuntu', sans-serif",
         margin: "2.5%"
     },
@@ -138,11 +141,11 @@ function App() {
     )
 
 
-    const teamInfo = [  {"Jacob Stokes": ["", "", ""]}, 
+    const teamInfo = [  {"Jacob Stokes": ["https://twitter.com/JacobStokes117", "https://www.linkedin.com/in/jacobtstokes/", "https://github.com/jstokez", "/images/jacob_square.jpg"]}, 
                         {"Andrew Annestrand": ["https://twitter.com/AAnnestrand", "https://www.linkedin.com/in/andrew-annestrand/", "https://github.com/aannestrand", "/images/andrew.JPG"]},
-                        {"Yasira Younus": ["", "", ""]}, 
-                        {"Gavin Andrews": ["", "", ""]}, 
-                        {"Tyler Takeyama": ["", "", ""]}
+                        {"Yasira Younus": ["https://twitter.com/YasiraYounus", "https://www.linkedin.com/in/yasira-younus-121086185", "https://github.com/yasirayounus", "/images/yasira.png"]}, 
+                        {"Gavin Andrews": ["", "", "", ""]}, 
+                        {"Tyler Takeyama": ["", "", "", ""]}
                      ] 
 
     const spacer = <p className={classes.appBarSpacer}></p>
@@ -157,21 +160,29 @@ function App() {
                 {navbar}
                 {spacer}
                 <h1 className={classes.title}>
-                    About us
+                    About
                 </h1>
                 <p className={classes.body}>
                     This is a project created for Data Science Principles course at the University of Texas. 
-                    Please reach out with any questons regarding the website.
+                    When viewing the website keep in mind a few things. Twitter's demographic is not representative of the 
+                    entire United States or World. Also, our data collection is completely random and limited to 60 tweets per hour.
+                    Lastly our machine learning model is not perfect, and it struggles with understanding sarcasm.
+                    This can prove particularly difficult in analyzing the political sphere of Twitter. With that said, we hope you
+                    enjoy our findings and reach out if you have any further questions.
                 </p>
 
-                <Container>
-                    <Grid container spacing={1}>
-                        <Grid container item spacing={3}>
+                <h1 className={classes.title}>
+                    Team
+                </h1>
+
+                <Container style={{width:"50%"}}>
+                    <Grid container>
+                        <Grid container xs>
                             {teamInfo.slice(0,3).map((item, key) =>
                                 <TeamCard info={item} />
                             )}      
                         </Grid>
-                        <Grid container item spacing={3}>
+                        <Grid container  >
                             {teamInfo.slice(3,5).map((item, key) =>
                                 <TeamCard info={item} />
                             )}      
