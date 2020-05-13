@@ -16,13 +16,16 @@ import { useHistory } from 'react-router-dom';
 import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
 import StartPage from '../Home/StartPage';
 import ArrowBackIosIcon from '@material-ui/icons/ArrowBackIos';
+import { Grid, Container } from '@material-ui/core';
+
+import TeamCard from "./TeamCard.js";
 
 const apiService = new ApiService();
 const drawerWidth = 240;
 
 const useStyles = makeStyles((theme) => ({
     root: {
-        display: 'flex',
+        flexGrow: 1,
     },
     toolbar: {
         paddingRight: 24, // keep right padding when drawer closed
@@ -40,7 +43,7 @@ const useStyles = makeStyles((theme) => ({
     appBarSpacer: theme.mixins.toolbar,
     content: {
         flexGrow: 1,
-        height: '55vh',
+        height: '45vh',
         overflow: 'visible',
         display: 'flex',
         alignItems: 'center',
@@ -52,6 +55,23 @@ const useStyles = makeStyles((theme) => ({
         alignItems: 'center',
         justifyContent: 'center',
     },
+    media: {
+        height: 140,
+      },
+    card: {
+        maxWidth: 345
+    },
+    title: {
+        color: "#3f51b5",
+        font: "400 55px/1.5 'Ubuntu', sans-serif",
+        margin: "2.5%"
+    },
+    body: {
+        marginLeft: "19%",
+        marginRight: "19%",
+        font: "400 20px/1.5 'Ubuntu', sans-serif",
+        bottomMargin: "8%"
+    }
 }));
 
 function App() {
@@ -117,6 +137,14 @@ function App() {
         </AppBar>
     )
 
+
+    const teamInfo = [  {"Jacob Stokes": ["", "", ""]}, 
+                        {"Andrew Annestrand": ["https://twitter.com/AAnnestrand", "https://www.linkedin.com/in/andrew-annestrand/", "https://github.com/aannestrand", "/images/andrew.JPG"]},
+                        {"Yasira Younus": ["", "", ""]}, 
+                        {"Gavin Andrews": ["", "", ""]}, 
+                        {"Tyler Takeyama": ["", "", ""]}
+                     ] 
+
     const spacer = <p className={classes.appBarSpacer}></p>
 
     if (error) {
@@ -125,21 +153,33 @@ function App() {
         return <div> {navbar} {spacer} Loading...</div>
     } else {
         return (
-            <div >
+            <div className={classes.root}>
                 {navbar}
                 {spacer}
-                <h1>
-                    Deep Sad 3.0
+                <h1 className={classes.title}>
+                    About us
                 </h1>
+                <p className={classes.body}>
+                    This is a project created for Data Science Principles course at the University of Texas. 
+                    We are all rising seniors majoring in ECE. Please reach out with any questons regarding the website.
+                </p>
+
+                <Container>
+                    <Grid container spacing={1}>
+                        <Grid container item spacing={3}>
+                            {teamInfo.slice(0,3).map((item, key) =>
+                                <TeamCard info={item} />
+                            )}      
+                        </Grid>
+                        <Grid container item spacing={3}>
+                            {teamInfo.slice(3,5).map((item, key) =>
+                                <TeamCard info={item} />
+                            )}      
+                        </Grid>
+                    </Grid>
+                </Container>
+
                 {spacer}
-                <h4>We are currently working on the About Page. Here's a random tweet about Biden instead!</h4>
-                {spacer}
-                <main className={classes.content}>
-                    <TwitterTweetEmbed tweetId={bidenTweet.tweet_id} />
-                </main>
-                {/* <p> This is a test {testTweet.map((item, i) =>
-                    <TwitterTweetEmbed key={i} tweetId={item} />)}
-                </p> */}
             </div>
         );
     }
