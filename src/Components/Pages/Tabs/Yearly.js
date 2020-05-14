@@ -80,13 +80,14 @@ const useStyles = makeStyles((theme) => ({
 const topicOptions = [
   { topic: "Trump" },
   { topic: "Biden" },
-  // { topic: "Quarantine" }
-]
-
-const topicBOptions = [
-  { topic: "Trump" },
-  { topic: "Biden" },
-  // { topic: "Quarantine" }
+  { topic: "Tesla" },
+  { topic: "Quarantine" },
+  { topic: "China" },
+  { topic: "CNN" },
+  { topic: "Fox News" },
+  { topic: "Elon Musk" },
+  { topic: "Tesla" },
+  { topic: "Amazon" }
 ]
 
 const yearOptions = [
@@ -146,6 +147,28 @@ const defTweet2 =
   ]
 }
 
+const defTweet3 =
+{
+  "id": "Waiting.",
+  "color": "hsl(106, 70%, 50%)",
+  "data": [
+    {
+      "x": "Waiting...",
+      "y": 0
+    }
+  ]
+}
+
+// d2 is the entire data for second
+function arrContains(d2, di) {
+  for (let i = 0; i < d2.length; i++) {
+    if (d2[i].x == di.x) {
+      return true;
+    }
+  }
+  return false;
+}
+
 
 function Yearly() {
 
@@ -158,6 +181,9 @@ function Yearly() {
   const [errorB, setBError] = useState(null);
   const [tweets, setTweets] = useState(defTweet);
   const [tweetsB, setBTweets] = useState(defTweet2);
+
+
+  const [tempA, setTempA] = useState(defTweet3);
 
   const [compFlag, setCompFlag] = useState(false);
 
@@ -174,7 +200,7 @@ function Yearly() {
       year: "",
     }
   })
-  
+
 
   const onSubmit = data => console.log(data);
 
@@ -193,13 +219,15 @@ function Yearly() {
 
     setTweets(defTweet);
     setBTweets(defTweet2);
+    setTempA(defTweet3);
+
     if (getValues().topic !== "" &&
       // getValues().topicB !== "" && // removing this condition because you can compare with nothing for isolated graph
       getValues().year !== "") {
 
       setLoaded(false);
       // For yearly, you will need to do an API call for each one Lets do one at a time
-      apiService.getTweetsTopicYear(getValues().topic, getValues().year)
+      apiService.getTweetsTopicYear(getValues().topic.replace(/\s/g, ""), getValues().year)
         .then(res => {
           const senti = res.data['sentiments'];
           //we will also be able to collect tweet count here too if needed
@@ -215,10 +243,16 @@ function Yearly() {
             "color": "hsl(161, 70%, 50%)",
             "data": newData
           }
+          console.log("I am temp A Early")
+          setTempA(dater);
+          console.log(tempA);
+          // if its a singular 
+          // if (!compFlag) {
+            setTweets(dater);
+            console.log("I am Tweets")
+            console.log(tweets);
+          // }
 
-
-          // console.log(dater)
-          setTweets(dater);
           setLoaded(true);
           setError(null);
         })
@@ -232,7 +266,7 @@ function Yearly() {
 
       setBLoaded(false);
       // For yearly, you will need to do an API call for each one Lets do one at a time
-      apiService.getTweetsTopicYear(getValues().topicB, getValues().year)
+      apiService.getTweetsTopicYear(getValues().topicB.replace(/\s/g, ""), getValues().year)
         .then(res => {
           const senti = res.data['sentiments'];
           //we will also be able to collect tweet count here too if needed
@@ -250,7 +284,62 @@ function Yearly() {
           }
 
           //  console.log(daterB)
-          setBTweets(daterB);
+
+          //before i set my tweets i need to check with both and re-set both
+          let t1 = tempA;
+          let t2 = daterB;
+
+
+          let d1 = t1.data;
+          let d2 = t2.data;
+          let arr = [];
+      
+          // const defTweet =
+          // {
+          //   "id": "Waiting...",
+          //   "color": "hsl(161, 70%, 50%)",
+          //   "data": [
+          //     {
+          //       "x": "Waiting...",
+          //       "y": 0
+          //     }
+          //   ]
+          // }
+      
+          for (let i = 0; i < d1.length; i++) {
+            if (arrContains(d2, d1[i])) {
+              arr.push(d1[i].x);
+            }
+          }
+      
+          for (let i = 0; i < d1.length; i++) {
+            if (!arr.includes(d1[i].x)) {
+              d1.splice(i, 1)
+            }
+          }
+      
+          for (let i = 0; i < d2.length; i++) {
+            if (!arr.includes(d2[i].x)) {
+              d2.splice(i, 1)
+            }
+          }
+
+          console.log("Stat Log")
+          console.log(d1)
+          console.log(d2)
+          console.log("EEnd Loag")
+
+          t1.data = d1;
+          t2.data = d2;
+          
+          console.log("-------")
+          console.log(t1);
+          console.log(t2);
+          console.log("-------")
+      
+          setTweets(t1)
+          setBTweets(t2);
+
           setBLoaded(true);
           setBError(null);
         })
@@ -351,11 +440,12 @@ function Yearly() {
 
 
 
+
   const spacer = <p className={classes.appBarSpacer}></p>
 
   let finalLine;
 
-  if(!compFlag) {
+  if (!compFlag) {
     finalLine = lineGraph(soloData);
     console.log("solo");
   }
@@ -363,6 +453,8 @@ function Yearly() {
     finalLine = lineGraph(compData);
     console.log("comp");
   }
+
+  console.log(compData)
 
   if (error) {
     return <div> {navbar} {spacer} Error: {error.message}</div>
@@ -401,7 +493,7 @@ function Yearly() {
           <br />
           <Autocomplete
             id="topicB-box"
-            options={topicBOptions}
+            options={topicOptions}
             getOptionLabel={(option) => option.topic}
             style={{ width: 300 }}
             renderInput={(params) =>
