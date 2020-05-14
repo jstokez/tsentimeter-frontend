@@ -144,7 +144,7 @@ function App() {
     const teamInfo = [  {"Jacob Stokes": ["https://twitter.com/JacobStokes117", "https://www.linkedin.com/in/jacobtstokes/", "https://github.com/jstokez", "/images/jacob_square.jpg"]}, 
                         {"Andrew Annestrand": ["https://twitter.com/AAnnestrand", "https://www.linkedin.com/in/andrew-annestrand/", "https://github.com/aannestrand", "/images/andrew.JPG"]},
                         {"Yasira Younus": ["https://twitter.com/YasiraYounus", "https://www.linkedin.com/in/yasira-younus-121086185", "https://github.com/yasirayounus", "/images/yasira.png"]}, 
-                        {"Gavin Andrews": ["", "", "", ""]}, 
+                        {"Gavin Andrews": ["", "", "", "/images/gavin.JPG"]}, 
                         {"Tyler Takeyama": ["", "https://www.linkedin.com/in/tyler-takeyama-a42a28172/", "https://github.com/up1007", "/images/tyler.jpg"]}
                      ] 
 
@@ -163,9 +163,9 @@ function App() {
                     About
                 </h1>
                 <p className={classes.body}>
-                    This is a project created for Data Science Principles course at the University of Texas. 
+                    This is a project created for the Data Science Principles course at the University of Texas at Austin. 
                     When viewing the website keep in mind a few things. Twitter's demographic is not representative of the 
-                    entire United States or World. Also, our data collection is completely random and limited to 60 tweets per hour.
+                    entire United States or World. Also, our data collection is random and limited to 60 tweets per hour.
                     Lastly our machine learning model is not perfect, and it struggles with understanding sarcasm.
                     This can prove particularly difficult in analyzing the political sphere of Twitter. With that said, we hope you
                     enjoy our findings and reach out if you have any further questions.
