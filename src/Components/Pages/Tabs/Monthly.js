@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { TwitterTweetEmbed } from 'react-twitter-embed';
 import ApiService from '../../../api/ApiService';
@@ -79,12 +80,15 @@ const useStyles = makeStyles((theme) => ({
 
 const topicOptions = [
   { topic: "Trump" },
-  { topic: "Biden" }
-]
-
-const topicBOptions = [
-  { topic: "Trump" },
   { topic: "Biden" },
+  { topic: "Tesla" },
+  { topic: "Quarantine" },
+  { topic: "China" },
+  { topic: "CNN" },
+  { topic: "Fox News" },
+  { topic: "Elon Musk" },
+  { topic: "Tesla" },
+  { topic: "Amazon" }
 ]
 
 const yearOptions = [
@@ -241,7 +245,7 @@ function Monthly() {
 
       setLoaded(false);
 
-      apiService.getTweetsTopicMonth(getValues().topic, getValues().year, getValues().month)
+      apiService.getTweetsTopicMonth(getValues().topic.replace(/\s/g, ""), getValues().year, getValues().month)
         .then(res => {
           const senti = res.data['sentiments'];
           // console.log(senti)
@@ -282,7 +286,7 @@ function Monthly() {
 
       setBLoaded(false);
       // For yearly, you will need to do an API call for each one Lets do one at a time
-      apiService.getTweetsTopicMonth(getValues().topicB, getValues().year, getValues().month)
+      apiService.getTweetsTopicMonth(getValues().topicB.replace(/\s/g, ""), getValues().year, getValues().month)
         .then(res => {
           const senti = res.data['sentiments'];
           console.log(senti)
@@ -450,7 +454,7 @@ function Monthly() {
         {spacer}
         {spacer}
         {spacer}
-        <DevTool control={control} />
+        {/* <DevTool control={control} /> */}
         <br />
         <form onSubmit={handleSubmit((onSubmit) => { })}>
           <Autocomplete
@@ -472,7 +476,7 @@ function Monthly() {
           <br />
           <Autocomplete
             id="topicB-box"
-            options={topicBOptions}
+            options={topicOptions}
             getOptionLabel={(option) => option.topic}
             style={{ width: 300 }}
             renderInput={(params) =>

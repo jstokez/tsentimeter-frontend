@@ -84,12 +84,15 @@ const useStyles = makeStyles((theme) => ({
 
 const topicOptions = [
   { topic: "Trump" },
-  { topic: "Biden" }
-]
-
-const topicBOptions = [
-  { topic: "Trump" },
   { topic: "Biden" },
+  { topic: "Tesla" },
+  { topic: "Quarantine" },
+  { topic: "China" },
+  { topic: "CNN" },
+  { topic: "Fox News" },
+  { topic: "Elon Musk" },
+  { topic: "Tesla" },
+  { topic: "Amazon" }
 ]
 
 const monthNames = ["Jan", "Feb", "Mar", "Apr", 
@@ -215,7 +218,7 @@ function Daily() {
 
       setLoaded(false);
       // need to parse out input to get desired call
-      apiService.getTweetsTopicDay(getValues().topic, year, month, day)
+      apiService.getTweetsTopicDay(getValues().topic.replace(/\s/g, ""), year, month, day)
         .then(res => {
           const senti = res.data['sentiments'];
           //we will also be able to collect tweet count here too if needed
@@ -255,7 +258,7 @@ function Daily() {
 
       setBLoaded(false);
       // For yearly, you will need to do an API call for each one Lets do one at a time
-      apiService.getTweetsTopicDay(getValues().topicB, year, month, day)
+      apiService.getTweetsTopicDay(getValues().topicB.replace(/\s/g, ""), year, month, day)
         .then(res => {
           const senti = res.data['sentiments'];
           //we will also be able to collect tweet count here too if needed
@@ -456,7 +459,7 @@ function Daily() {
           <br />
           <Autocomplete
             id="topicB-box"
-            options={topicBOptions}
+            options={topicOptions}
             getOptionLabel={(option) => option.topic}
             style={{ width: 300 }}
             renderInput={(params) =>

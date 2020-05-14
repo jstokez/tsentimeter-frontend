@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { TwitterTweetEmbed } from 'react-twitter-embed';
 import ApiService from '../../../api/ApiService';
@@ -48,7 +49,7 @@ const useStyles = makeStyles((theme) => ({
     display: 'flex',
     flexDirection: 'column',
     // flexGrow: 1,
-    height: '100vh',
+    height: '140vh',
     overflow: 'auto',
     // display: 'flex',
     alignItems: 'center',
@@ -68,7 +69,12 @@ const useStyles = makeStyles((theme) => ({
 
 const topicOptions = [
   { topic: "Trump" },
-  { topic: "Biden" }
+  { topic: "Biden" },
+  { topic: "Quarantine" },
+  { topic: "China" },
+  { topic: "CNN" },
+  { topic: "Fox News" },
+  { topic: "Elon Musk" },
 ]
 
 const sentimentOptions = [
@@ -139,8 +145,7 @@ function Tweets() {
       else if (getValues().sentiment == 'Negative') {
         numSentiment = 0;
       }
-
-      apiService.getTweetsTopicSentimentCount(getValues().topic, numSentiment, getValues().count)
+      apiService.getTweetsTopicSentimentCount(getValues().topic.replace(/\s/g, ""), numSentiment, getValues().count)
         .then(res => {
           const senti = res.data['sentiments'];
           setTweets(senti);

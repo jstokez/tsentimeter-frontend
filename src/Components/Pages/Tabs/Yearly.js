@@ -80,13 +80,27 @@ const useStyles = makeStyles((theme) => ({
 const topicOptions = [
   { topic: "Trump" },
   { topic: "Biden" },
-  // { topic: "Quarantine" }
+  { topic: "Tesla" },
+  { topic: "Quarantine" },
+  { topic: "China" },
+  { topic: "CNN" },
+  { topic: "Fox News" },
+  { topic: "Elon Musk" },
+  { topic: "Tesla" },
+  { topic: "Amazon" }
 ]
 
 const topicBOptions = [
   { topic: "Trump" },
   { topic: "Biden" },
-  // { topic: "Quarantine" }
+  { topic: "Tesla" },
+  { topic: "Quarantine" },
+  { topic: "China" },
+  { topic: "CNN" },
+  { topic: "Fox News" },
+  { topic: "Elon Musk" },
+  { topic: "Tesla" },
+  { topic: "Amazon" }
 ]
 
 const yearOptions = [
@@ -199,7 +213,7 @@ function Yearly() {
 
       setLoaded(false);
       // For yearly, you will need to do an API call for each one Lets do one at a time
-      apiService.getTweetsTopicYear(getValues().topic, getValues().year)
+      apiService.getTweetsTopicYear(getValues().topic.replace(/\s/g, ""), getValues().year)
         .then(res => {
           const senti = res.data['sentiments'];
           //we will also be able to collect tweet count here too if needed
@@ -232,7 +246,7 @@ function Yearly() {
 
       setBLoaded(false);
       // For yearly, you will need to do an API call for each one Lets do one at a time
-      apiService.getTweetsTopicYear(getValues().topicB, getValues().year)
+      apiService.getTweetsTopicYear(getValues().topicB.replace(/\s/g, ""), getValues().year)
         .then(res => {
           const senti = res.data['sentiments'];
           //we will also be able to collect tweet count here too if needed
