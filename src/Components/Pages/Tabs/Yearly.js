@@ -80,11 +80,11 @@ const topicOptions = [
   { topic: "Trump" },
   { topic: "Biden" },
   { topic: "Quarantine" },
-  { topic: "China" },
-  { topic: "CNN" },
-  { topic: "Fox News" },
-  { topic: "Elon Musk" },
-  { topic: "Blake Snell"}
+  { topic: "China" }
+  // { topic: "CNN" },
+  // { topic: "Fox News" },
+  // { topic: "Elon Musk" },
+  // { topic: "Blake Snell"}
 ]
 
 const yearOptions = [
