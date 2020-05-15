@@ -166,6 +166,14 @@ function arrContains(d2, di) {
   return false;
 }
 
+function arr2Contains(d2, di) {
+  for (let i = 0; i < d2.length; i++) {
+    if (d2[i] == di) {
+      return true;
+    }
+  }
+  return false;
+}
 
 function Yearly() {
 
@@ -178,9 +186,6 @@ function Yearly() {
   const [errorB, setBError] = useState(null);
   const [tweets, setTweets] = useState(defTweet);
   const [tweetsB, setBTweets] = useState(defTweet2);
-
-
-  const [tempA, setTempA] = useState(defTweet3);
 
   const [compFlag, setCompFlag] = useState(false);
 
@@ -216,7 +221,7 @@ function Yearly() {
 
     setTweets(defTweet);
     setBTweets(defTweet2);
-    setTempA(defTweet3);
+    // setTempA(defTweet3);
 
     if (getValues().topic !== "" &&
       // getValues().topicB !== "" && // removing this condition because you can compare with nothing for isolated graph
@@ -233,24 +238,13 @@ function Yearly() {
             newData[i] = { "x": senti[i].month, "y": senti[i].sentiment };
           }
 
-          let dater =
-
-          {
+          let dater = {
             "id": getValues().topic,
             "color": "hsl(161, 70%, 50%)",
             "data": newData
           }
 
-          setTempA(dater);
-
-          if (!compFlag) {
-            console.log("eggeggegg")
-            console.log(dater)
-            setTweets(dater);
-            console.log("I am Tweets")
-            console.log(tweets);
-          }
-
+          setTweets(dater);
           setLoaded(true);
           setError(null);
         })
@@ -259,13 +253,15 @@ function Yearly() {
           setError(error);
         })
     }
+
     // This is for handling the additional topic if wanted (not required)
     if (getValues().topicB !== "" && getValues().year !== "") {
-
       setBLoaded(false);
       // For yearly, you will need to do an API call for each one Lets do one at a time
       apiService.getTweetsTopicYear(getValues().topicB.replace(/\s/g, ""), getValues().year)
         .then(res => {
+          console.log("Comper")
+          console.log(compFlag)
           const senti = res.data['sentiments'];
           //we will also be able to collect tweet count here too if needed
           let newDataB = [];
@@ -284,84 +280,9 @@ function Yearly() {
           //  console.log(daterB)
 
           //before i set my tweets i need to check with both and re-set both
-          let t1 = tempA;
-          let t2 = daterB;
-
-          let d1 = t1.data;
-          let d2 = t2.data;
-
-          console.log("^^^^^Data^^^^^^")
-          console.log(tempA)
-          console.log(d1);
-          console.log(d2)
-          console.log("^^^^^^Data^^^^^")
-
-          let arr = [];
       
-          // const defTweet =
-          // {
-          //   "id": "Waiting...",
-          //   "color": "hsl(161, 70%, 50%)",
-          //   "data": [
-          //     {
-          //       "x": "Waiting...",
-          //       "y": 0
-          //     }
-          //   ]
-          // }
-      
-          for (let i = 0; i < d1.length; i++) {
-            if (arrContains(d2, d1[i])) {
-              arr.push(d1[i].x);
-            }
-          }
-
-          console.log("^^^^^arr^^^^^^")
-          console.log(arr);
-          console.log("^^^^^^arr^^^^^")
-
-          let dataOne = d1.data;
-          let dataTwo = d2.data;
-
-          let newOne = [];
-          let newTwo = [];
-      
-          for(let i = 0; i < dataOne.length; i++) {
-            if(arrContains(arr, dataOne[i].x)) {
-              let tempAdd = {
-                "x": "wait...",
-                "y": "wait..."
-              }
-
-              tempAdd.x = dataOne[i].x;
-              tempAdd.y = dataOne[i].y;
-              newOne.push(tempAdd);
-            }
-          }
-
-          for(let i = 0; i < dataTwo.length; i++) {
-            if(arrContains(arr, dataTwo[i].x)) {
-              let tempAdd = {
-                "x": "wait...",
-                "y": "wait..."
-              }
-
-              tempAdd.x = dataTwo[i].x;
-              tempAdd.y = dataTwo[i].y;
-              newTwo.push(tempAdd);
-            }
-          }
-
-          console.log("^^^^^new First One^^^^^^")
-          console.log(newOne);
-          console.log(newTwo);
-          console.log("^^^^^^new First One^^^^^")
-
-          t1.data = newOne;
-          t2.data = newTwo;
-      
-          setTweets(t1)
-          setBTweets(t2);
+          // setTweets(tweets)
+          setBTweets(daterB);
 
           setBLoaded(true);
           setBError(null);
@@ -370,101 +291,99 @@ function Yearly() {
           setBLoaded(true);
           setBError(error);
         })
+        
     }
-
-
-
   }
 
-  const navbar = (
-    <AppBar className={clsx(classes.appBar)}>
-      <Toolbar className={classes.toolbar}>
-        <IconButton onClick={handleBack} edge="start" className={classes.menuButton} color="inherit" aria-label="menu">
-          <ArrowBackIosIcon />
-        </IconButton>
-        <IconButton onClick={handleBack} edge="start" className={classes.menuButton} color="inherit" aria-label="menu">
-          <img
-            src={twit}
-            height="52"
-            width="52"
-          />
-        </IconButton>
-        <Typography variant="h6" className={classes.ubuntuFont}>
-          Yearly Trends by Month
-        </Typography>
-      </Toolbar>
-    </AppBar>
-  )
+  
 
-  function lineGraph(data) {
-    return (
-      <ResponsiveLine
-        data={data}
-        margin={{ top: 50, right: 110, bottom: 50, left: 60 }}
-        xScale={{ type: 'point' }}
-        yScale={{ type: 'linear', min: 'auto', max: 'auto', stacked: false, reverse: false }}
-        axisTop={null}
-        axisRight={null}
-        axisBottom={{
-          orient: 'bottom',
-          tickSize: 5,
-          tickPadding: 5,
-          tickRotation: 0,
-          legend: 'Months',
-          legendOffset: 36,
-          legendPosition: 'middle'
-        }}
-        axisLeft={{
-          orient: 'left',
-          tickSize: 5,
-          tickPadding: 5,
-          tickRotation: 0,
-          legend: 'Average Sentiment',
-          legendOffset: -55,
-          legendPosition: 'middle'
-        }}
-        colors={{ scheme: 'nivo' }}
-        pointSize={10}
-        pointColor={{ theme: 'background' }}
-        pointBorderWidth={2}
-        pointBorderColor={{ from: 'serieColor' }}
-        pointLabel="y"
-        pointLabelYOffset={-12}
-        useMesh={true}
-        legends={[
-          {
-            anchor: 'bottom-right',
-            direction: 'column',
-            justify: false,
-            translateX: 100,
-            translateY: 0,
-            itemsSpacing: 0,
-            itemDirection: 'left-to-right',
-            itemWidth: 80,
-            itemHeight: 20,
-            itemOpacity: 0.75,
-            symbolSize: 12,
-            symbolShape: 'circle',
-            symbolBorderColor: 'rgba(0, 0, 0, .5)',
-            effects: [
-              {
-                on: 'hover',
-                style: {
-                  itemBackground: 'rgba(0, 0, 0, .03)',
-                  itemOpacity: 1
-                }
+const navbar = (
+  <AppBar className={clsx(classes.appBar)}>
+    <Toolbar className={classes.toolbar}>
+      <IconButton onClick={handleBack} edge="start" className={classes.menuButton} color="inherit" aria-label="menu">
+        <ArrowBackIosIcon />
+      </IconButton>
+      <IconButton onClick={handleBack} edge="start" className={classes.menuButton} color="inherit" aria-label="menu">
+        <img
+          src={twit}
+          height="52"
+          width="52"
+        />
+      </IconButton>
+      <Typography variant="h6" className={classes.ubuntuFont}>
+        Yearly Trends by Month
+      </Typography>
+    </Toolbar>
+  </AppBar>
+)
+
+function lineGraph(data) {
+  return (
+    <ResponsiveLine
+      data={data}
+      margin={{ top: 50, right: 110, bottom: 50, left: 60 }}
+      xScale={{ type: 'point' }}
+      yScale={{ type: 'linear', min: 'auto', max: 'auto', stacked: false, reverse: false }}
+      axisTop={null}
+      axisRight={null}
+      axisBottom={{
+        orient: 'bottom',
+        tickSize: 5,
+        tickPadding: 5,
+        tickRotation: 0,
+        legend: 'Months',
+        legendOffset: 36,
+        legendPosition: 'middle'
+      }}
+      axisLeft={{
+        orient: 'left',
+        tickSize: 5,
+        tickPadding: 5,
+        tickRotation: 0,
+        legend: 'Average Sentiment',
+        legendOffset: -55,
+        legendPosition: 'middle'
+      }}
+      colors={{ scheme: 'nivo' }}
+      pointSize={10}
+      pointColor={{ theme: 'background' }}
+      pointBorderWidth={2}
+      pointBorderColor={{ from: 'serieColor' }}
+      pointLabel="y"
+      pointLabelYOffset={-12}
+      useMesh={true}
+      legends={[
+        {
+          anchor: 'bottom-right',
+          direction: 'column',
+          justify: false,
+          translateX: 100,
+          translateY: 0,
+          itemsSpacing: 0,
+          itemDirection: 'left-to-right',
+          itemWidth: 80,
+          itemHeight: 20,
+          itemOpacity: 0.75,
+          symbolSize: 12,
+          symbolShape: 'circle',
+          symbolBorderColor: 'rgba(0, 0, 0, .5)',
+          effects: [
+            {
+              on: 'hover',
+              style: {
+                itemBackground: 'rgba(0, 0, 0, .03)',
+                itemOpacity: 1
               }
-            ]
-          }
-        ]}
-      />
-    );
-  }
+            }
+          ]
+        }
+      ]}
+    />
+  );
+}
 
+const spacer = <p className={classes.appBarSpacer}></p>
 
-
-
-  const spacer = <p className={classes.appBarSpacer}></p>
 
   let finalLine;
 
@@ -472,9 +391,108 @@ function Yearly() {
     finalLine = lineGraph(soloData);
     console.log("solo");
   }
+
   else {
-    finalLine = lineGraph(compData);
-    console.log("comp");
+      console.log("Two Items in")
+      console.log(compData);
+
+      let t1 = compData[0];
+      let t2 = compData[1];
+
+      let d1 = t1.data;
+      let d2 = t2.data;
+
+      console.log("^^^^^Data^^^^^^")
+      console.log(d1);
+      console.log(d2)
+      console.log("^^^^^^Data^^^^^")
+
+      let arr = [];
+  
+      // const defTweet =
+      // {
+      //   "id": "Waiting...",
+      //   "color": "hsl(161, 70%, 50%)",
+      //   "data": [
+      //     {
+      //       "x": "Waiting...",
+      //       "y": 0
+      //     }
+      //   ]
+      // }
+  
+      for (let i = 0; i < d1.length; i++) {
+        if (arrContains(d2, d1[i])) {
+          arr.push(d1[i].x);
+        }
+      }
+
+      console.log("array values");
+      console.log(arr);
+
+      let dataOne = d1;
+      let dataTwo = d2;
+
+      console.log("OneTwo")
+      console.log(dataOne);
+      console.log(dataTwo);
+
+      let newOne = [];
+      let newTwo = [];
+
+      // console.log(dataOne);
+  
+      for(let i = 0; i < dataOne.length; i++) {
+        if(arr2Contains(arr, dataOne[i].x)) {
+          let tempAdd = {
+            "x": "wait...",
+            "y": "wait..."
+          }
+          console.log("looper")
+          console.log(dataOne[i])
+
+          tempAdd.x = dataOne[i].x;
+          tempAdd.y = dataOne[i].y;
+          newOne.push(tempAdd);
+        }
+      }
+
+      console.log("LLLLL")
+      console.log(newOne)
+      console.log("LLLLL")
+
+      for(let i = 0; i < dataTwo.length; i++) {
+        if(arr2Contains(arr, dataTwo[i].x)) {
+          let tempAdd = {
+            "x": "wait...",
+            "y": "wait..."
+          }
+
+          tempAdd.x = dataTwo[i].x;
+          tempAdd.y = dataTwo[i].y;
+          newTwo.push(tempAdd);
+        }
+      }
+
+      console.log("FFFFF")
+      console.log(newTwo)
+      console.log("FFFFF")
+
+      let dataA = {
+        "id": getValues().topic,
+        "color": "hsl(161, 70%, 50%)",
+        "data": newOne
+      }
+
+      let dataB = {
+        "id": getValues().topicB,
+        "color": "hsl(106, 70%, 50%)",
+        "data": newTwo
+      }
+
+      finalLine = lineGraph([dataA, dataB]);
+      console.log("comp");
+
   }
 
   console.log(compData)
