@@ -85,15 +85,13 @@ const useStyles = makeStyles((theme) => ({
 const topicOptions = [
   { topic: "Trump" },
   { topic: "Biden" },
-  { topic: "Tesla" },
   { topic: "Quarantine" },
   { topic: "China" },
   { topic: "CNN" },
   { topic: "Fox News" },
   { topic: "Elon Musk" },
-  { topic: "Tesla" },
-  { topic: "Amazon" }
 ]
+
 
 const monthNames = ["Jan", "Feb", "Mar", "Apr", 
 "May", "Jun", "Jul", "Aug", "Sep", "Oct","Nov","Dec"];

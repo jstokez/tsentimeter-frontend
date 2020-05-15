@@ -21,9 +21,6 @@ import NotificationsIcon from '@material-ui/icons/Notifications';
 import TabList from './TabList';
 import InfoOutlinedIcon from '@material-ui/icons/InfoOutlined';
 import Button from '@material-ui/core/Button';
-import Chart from './Chart';
-import Deposits from './Deposits';
-import Orders from './Orders';
 import twit from './twittrends_icon.png';
 import { useHistory } from 'react-router-dom';
 import { ResponsiveLine } from '@nivo/line';
@@ -32,7 +29,7 @@ import CardActions from '@material-ui/core/CardActions';
 import CardContent from '@material-ui/core/CardContent';
 
 import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
-import StartPage from '../Home/StartPage';
+
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faLaptopCode, faChartLine, faWindowRestore } from '@fortawesome/free-solid-svg-icons'
@@ -207,35 +204,6 @@ export default function Dashboard() {
 
 
   const fixedHeightPaper = clsx(classes.paper, classes.fixedHeight);
-
-  // Template, has good grid could possibly use for homepage
-  const Hot = (
-    <Container maxWidth="lg" className={classes.container}>
-      <Grid container spacing={3}>
-        {/* Chart */}
-        <Grid item xs={12} md={8} lg={9}>
-          <Paper className={fixedHeightPaper}>
-            <Chart />
-          </Paper>
-        </Grid>
-        {/* Recent Deposits */}
-        <Grid item xs={12} md={4} lg={3}>
-          <Paper className={fixedHeightPaper}>
-            <Deposits />
-          </Paper>
-        </Grid>
-        {/* Recent Orders */}
-        <Grid item xs={12}>
-          <Paper className={classes.paper}>
-            <Orders />
-          </Paper>
-        </Grid>
-      </Grid>
-      <Box pt={4}>
-        <Copyright />
-      </Box>
-    </Container>
-  )
 
   const spacer = <p className={classes.appBarSpacer}></p>
 
