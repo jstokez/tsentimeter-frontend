@@ -14,7 +14,7 @@ import twit from '../Dash/twittrends_icon.png';
 import { useHistory } from 'react-router-dom';
 
 import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
-import StartPage from '../Home/StartPage';
+
 import ArrowBackIosIcon from '@material-ui/icons/ArrowBackIos';
 import { Grid, Container } from '@material-ui/core';
 
@@ -77,7 +77,7 @@ const useStyles = makeStyles((theme) => ({
     }
 }));
 
-function App() {
+function AboutPage() {
     const classes = useStyles();
     const [isLoaded, setLoaded] = useState(false);
     const [bidenTweet, setBidenTweet] = useState('');
@@ -163,12 +163,12 @@ function App() {
                     About
                 </h1>
                 <p className={classes.body}>
-                    This is a project created for the Data Science Principles course at the University of Texas at Austin. 
-                    When viewing the website keep in mind a few things. Twitter's demographic is not representative of the 
-                    entire United States or World. Also, our data collection is random and limited to 60 tweets per hour.
-                    Lastly our machine learning model is not perfect, and it struggles with understanding sarcasm.
-                    This can prove particularly difficult in analyzing the political sphere of Twitter. With that said, we hope you
-                    enjoy our findings and reach out if you have any further questions.
+                    This is a project created for the Data Science Principles course at The University of Texas at Austin in the 
+                    Electrical and Computer Engineering department. When viewing the website, keep in mind a few things: Twitter's demographic
+                    is not representative of the entire United States or world. Also, the live Twitter API is limited and causes randomness in data
+                    collection, restricting us to 60 tweets per hour. Lastly, our machine learning model is not perfect and struggles with
+                    understanding sarcasm. This can prove particularly difficult in analyzing the political sphere of Twitter. With that said,
+                    we hope you enjoy our findings. Please reach out if you have any further questions.
                 </p>
 
                 <h1 className={classes.title}>
@@ -196,4 +196,4 @@ function App() {
     }
 }
 
-export default App;
+export default AboutPage;

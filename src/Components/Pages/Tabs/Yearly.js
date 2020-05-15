@@ -10,7 +10,6 @@ import Typography from '@material-ui/core/Typography';
 import twit from '../Dash/twittrends_icon.png';
 import { useHistory } from 'react-router-dom';
 import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
-import StartPage from '../Home/StartPage';
 import ArrowBackIosIcon from '@material-ui/icons/ArrowBackIos';
 import TextField from '@material-ui/core/TextField';
 import Autocomplete from '@material-ui/lab/Autocomplete';
@@ -80,14 +79,12 @@ const useStyles = makeStyles((theme) => ({
 const topicOptions = [
   { topic: "Trump" },
   { topic: "Biden" },
-  { topic: "Tesla" },
   { topic: "Quarantine" },
   { topic: "China" },
   { topic: "CNN" },
   { topic: "Fox News" },
   { topic: "Elon Musk" },
-  { topic: "Tesla" },
-  { topic: "Amazon" }
+  { topic: "Blake Snell"}
 ]
 
 const yearOptions = [
@@ -243,15 +240,16 @@ function Yearly() {
             "color": "hsl(161, 70%, 50%)",
             "data": newData
           }
-          console.log("I am temp A Early")
+
           setTempA(dater);
-          console.log(tempA);
-          // if its a singular 
-          // if (!compFlag) {
+
+          if (!compFlag) {
+            console.log("eggeggegg")
+            console.log(dater)
             setTweets(dater);
             console.log("I am Tweets")
             console.log(tweets);
-          // }
+          }
 
           setLoaded(true);
           setError(null);
@@ -289,9 +287,15 @@ function Yearly() {
           let t1 = tempA;
           let t2 = daterB;
 
-
           let d1 = t1.data;
           let d2 = t2.data;
+
+          console.log("^^^^^Data^^^^^^")
+          console.log(tempA)
+          console.log(d1);
+          console.log(d2)
+          console.log("^^^^^^Data^^^^^")
+
           let arr = [];
       
           // const defTweet =
@@ -311,31 +315,50 @@ function Yearly() {
               arr.push(d1[i].x);
             }
           }
+
+          console.log("^^^^^arr^^^^^^")
+          console.log(arr);
+          console.log("^^^^^^arr^^^^^")
+
+          let dataOne = d1.data;
+          let dataTwo = d2.data;
+
+          let newOne = [];
+          let newTwo = [];
       
-          for (let i = 0; i < d1.length; i++) {
-            if (!arr.includes(d1[i].x)) {
-              d1.splice(i, 1)
-            }
-          }
-      
-          for (let i = 0; i < d2.length; i++) {
-            if (!arr.includes(d2[i].x)) {
-              d2.splice(i, 1)
+          for(let i = 0; i < dataOne.length; i++) {
+            if(arrContains(arr, dataOne[i].x)) {
+              let tempAdd = {
+                "x": "wait...",
+                "y": "wait..."
+              }
+
+              tempAdd.x = dataOne[i].x;
+              tempAdd.y = dataOne[i].y;
+              newOne.push(tempAdd);
             }
           }
 
-          console.log("Stat Log")
-          console.log(d1)
-          console.log(d2)
-          console.log("EEnd Loag")
+          for(let i = 0; i < dataTwo.length; i++) {
+            if(arrContains(arr, dataTwo[i].x)) {
+              let tempAdd = {
+                "x": "wait...",
+                "y": "wait..."
+              }
 
-          t1.data = d1;
-          t2.data = d2;
-          
-          console.log("-------")
-          console.log(t1);
-          console.log(t2);
-          console.log("-------")
+              tempAdd.x = dataTwo[i].x;
+              tempAdd.y = dataTwo[i].y;
+              newTwo.push(tempAdd);
+            }
+          }
+
+          console.log("^^^^^new First One^^^^^^")
+          console.log(newOne);
+          console.log(newTwo);
+          console.log("^^^^^^new First One^^^^^")
+
+          t1.data = newOne;
+          t2.data = newTwo;
       
           setTweets(t1)
           setBTweets(t2);

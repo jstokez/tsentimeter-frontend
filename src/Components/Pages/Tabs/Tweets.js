@@ -12,7 +12,6 @@ import twit from '../Dash/twittrends_icon.png';
 import { useHistory } from 'react-router-dom';
 import SearchIcon from '@material-ui/icons/Search';
 import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
-import StartPage from '../Home/StartPage';
 import ArrowBackIosIcon from '@material-ui/icons/ArrowBackIos';
 import TextField from '@material-ui/core/TextField';
 import Autocomplete from '@material-ui/lab/Autocomplete';
@@ -69,15 +68,14 @@ const useStyles = makeStyles((theme) => ({
 const topicOptions = [
   { topic: "Trump" },
   { topic: "Biden" },
-  { topic: "Tesla" },
   { topic: "Quarantine" },
   { topic: "China" },
   { topic: "CNN" },
   { topic: "Fox News" },
   { topic: "Elon Musk" },
-  { topic: "Tesla" },
-  { topic: "Amazon" }
+  { topic: "Blake Snell"}
 ]
+
 
 const sentimentOptions = [
   { sentiment: "Positive" },
