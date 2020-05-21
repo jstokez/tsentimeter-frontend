@@ -289,7 +289,7 @@ export default function Dashboard() {
                 <Card className={classes.cardStyle}>
                   <CardContent>
                     <Typography className={classes.ubuntuFont} color="textSecondary" gutterBottom>
-                    We pull real time and historical tweets from Twitter                  
+                    Pulls real-time and historical tweets from Twitter                  
                     </Typography>
                   </CardContent>
                 </Card>                
@@ -306,7 +306,7 @@ export default function Dashboard() {
                 <Card className={classes.cardStyle}>
                   <CardContent>
                     <Typography className={classes.ubuntuFont} color="textSecondary" gutterBottom>
-                    We use machine learning to score a tweet's sentiment from 0 (most negative) to 1 (most positive)                 
+                    Uses machine learning to score tweet sentiments from 0 to 1                 
                     </Typography>
                   </CardContent>
                 </Card>  
@@ -317,7 +317,7 @@ export default function Dashboard() {
                 <Card className={classes.cardStyle}>
                   <CardContent>
                     <Typography className={classes.ubuntuFont} color="textSecondary" gutterBottom>
-                    We display these sentimental trends on hot topics over time                 
+                    Displays sentiment trends over time on hot topics            
                     </Typography>
                   </CardContent>
                 </Card>  
