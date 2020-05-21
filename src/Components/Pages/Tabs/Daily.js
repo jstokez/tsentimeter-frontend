@@ -144,6 +144,25 @@ const undefTweet2 =
   ]
 }
 
+// d2 is the entire data for second
+function arrContains(d2, di) {
+  for (let i = 0; i < d2.length; i++) {
+    if (d2[i].x == di.x) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function arr2Contains(d2, di) {
+  for (let i = 0; i < d2.length; i++) {
+    if (d2[i] == di) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function Daily() {
 
   const classes = useStyles();
@@ -400,9 +419,95 @@ function Daily() {
     console.log("solo");
   }
   else {
-    finalLine = lineGraph(compData);
+    console.log("Two Items in")
+    console.log(compData);
+
+    let t1 = compData[0];
+    let t2 = compData[1];
+
+    let d1 = t1.data;
+    let d2 = t2.data;
+
+    console.log("^^^^^Data^^^^^^")
+    console.log(d1);
+    console.log(d2)
+    console.log("^^^^^^Data^^^^^")
+
+    let arr = [];
+
+    for (let i = 0; i < d1.length; i++) {
+      if (arrContains(d2, d1[i])) {
+        arr.push(d1[i].x);
+      }
+    }
+
+    console.log("array values");
+    console.log(arr);
+
+    let dataOne = d1;
+    let dataTwo = d2;
+
+    console.log("OneTwo")
+    console.log(dataOne);
+    console.log(dataTwo);
+
+    let newOne = [];
+    let newTwo = [];
+
+    // console.log(dataOne);
+
+    for(let i = 0; i < dataOne.length; i++) {
+      if(arr2Contains(arr, dataOne[i].x)) {
+        let tempAdd = {
+          "x": "wait...",
+          "y": "wait..."
+        }
+        console.log("looper")
+        console.log(dataOne[i])
+
+        tempAdd.x = dataOne[i].x;
+        tempAdd.y = dataOne[i].y;
+        newOne.push(tempAdd);
+      }
+    }
+
+    console.log("LLLLL")
+    console.log(newOne)
+    console.log("LLLLL")
+
+    for(let i = 0; i < dataTwo.length; i++) {
+      if(arr2Contains(arr, dataTwo[i].x)) {
+        let tempAdd = {
+          "x": "wait...",
+          "y": "wait..."
+        }
+
+        tempAdd.x = dataTwo[i].x;
+        tempAdd.y = dataTwo[i].y;
+        newTwo.push(tempAdd);
+      }
+    }
+
+    console.log("FFFFF")
+    console.log(newTwo)
+    console.log("FFFFF")
+
+    let dataA = {
+      "id": getValues().topic,
+      "color": "hsl(161, 70%, 50%)",
+      "data": newOne
+    }
+
+    let dataB = {
+      "id": getValues().topicB,
+      "color": "hsl(106, 70%, 50%)",
+      "data": newTwo
+    }
+
+    finalLine = lineGraph([dataA, dataB]);
     console.log("comp");
-  }
+
+}
 
   if (error) {
     return <div> {navbar} {spacer} Error: {error.message}</div>

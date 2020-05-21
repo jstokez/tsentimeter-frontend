@@ -184,6 +184,25 @@ const undefTweet2 =
   ]
 }
 
+// d2 is the entire data for second
+function arrContains(d2, di) {
+  for (let i = 0; i < d2.length; i++) {
+    if (d2[i].x == di.x) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function arr2Contains(d2, di) {
+  for (let i = 0; i < d2.length; i++) {
+    if (d2[i] == di) {
+      return true;
+    }
+  }
+  return false;
+}
+
 
 function Monthly() {
 
