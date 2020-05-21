@@ -350,6 +350,7 @@ export default function Dashboard() {
           {/* {lineGraph} */}
           {/* {Hot} */}
         {/* </Container> */}
+        
         {/* main page content = Hot Topics End */}
       </main>
     </div>
