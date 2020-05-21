@@ -8,7 +8,6 @@ import TwitterIcon from '@material-ui/icons/Twitter';
 import WbSunnyIcon from '@material-ui/icons/WbSunny';
 import WhatshotIcon from '@material-ui/icons/Whatshot';
 import List from '@material-ui/core/List';
-//import { useHistory } from 'react-router-dom';
 
 export default function TabList(props) {
 

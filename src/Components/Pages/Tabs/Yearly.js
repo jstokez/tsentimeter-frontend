@@ -221,29 +221,25 @@ function Yearly() {
 
     setTweets(defTweet);
     setBTweets(defTweet2);
-    // setTempA(defTweet3);
 
     if (getValues().topic !== "" &&
       // getValues().topicB !== "" && // removing this condition because you can compare with nothing for isolated graph
       getValues().year !== "") {
-
       setLoaded(false);
       // For yearly, you will need to do an API call for each one Lets do one at a time
       apiService.getTweetsTopicYear(getValues().topic.replace(/\s/g, ""), getValues().year)
         .then(res => {
           const senti = res.data['sentiments'];
-          //we will also be able to collect tweet count here too if needed
+
           let newData = [];
           for (let i = 0; i < senti.length; i++) {
             newData[i] = { "x": senti[i].month, "y": senti[i].sentiment };
           }
-
           let dater = {
             "id": getValues().topic,
             "color": "hsl(161, 70%, 50%)",
             "data": newData
           }
-
           setTweets(dater);
           setLoaded(true);
           setError(null);
@@ -263,27 +259,17 @@ function Yearly() {
           console.log("Comper")
           console.log(compFlag)
           const senti = res.data['sentiments'];
-          //we will also be able to collect tweet count here too if needed
+
           let newDataB = [];
           for (let i = 0; i < senti.length; i++) {
             newDataB[i] = { "x": senti[i].month, "y": senti[i].sentiment };
           }
-
-          let daterB =
-
-          {
+          let daterB = {
             "id": getValues().topicB,
             "color": "hsl(106, 70%, 50%)",
             "data": newDataB
           }
-
-          //  console.log(daterB)
-
-          //before i set my tweets i need to check with both and re-set both
-      
-          // setTweets(tweets)
           setBTweets(daterB);
-
           setBLoaded(true);
           setBError(null);
         })
@@ -383,7 +369,6 @@ function lineGraph(data) {
 }
 
 const spacer = <p className={classes.appBarSpacer}></p>
-
 
   let finalLine;
 
