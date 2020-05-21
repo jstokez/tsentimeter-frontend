@@ -80,7 +80,8 @@ const topicOptions = [
 
 const sentimentOptions = [
   { sentiment: "Positive" },
-  { sentiment: "Negative" }
+  { sentiment: "Negative" },
+  { sentiment: "Neutral" }
 ]
 
 const countOptions = [
@@ -145,6 +146,9 @@ function Tweets() {
       }
       else if (getValues().sentiment == 'Negative') {
         numSentiment = 0;
+      }
+      else if (getValues().sentiment == 'Neutral') {
+        numSentiment = 2;
       }
       apiService.getTweetsTopicSentimentCount(getValues().topic.replace(/\s/g, ""), numSentiment, getValues().count)
         .then(res => {
