@@ -207,10 +207,6 @@ function Daily() {
 
   const onSubmit = data => console.log(data);
 
-  const handleBack = () => {
-    history.push("/")
-  }
-
   const handleSearch = () => {
 
     let day = selectedDate.getDate();
@@ -315,25 +311,6 @@ function Daily() {
 
 
   }
-  const navbar = (
-    <AppBar className={clsx(classes.appBar)}>
-      <Toolbar className={classes.toolbar}>
-        <IconButton onClick={handleBack} edge="start" className={classes.menuButton} color="inherit" aria-label="menu">
-          <ArrowBackIosIcon />
-        </IconButton>
-        <IconButton onClick={handleBack} edge="start" className={classes.menuButton} color="inherit" aria-label="menu">
-          <img
-            src={twit}
-            height="52"
-            width="52"
-          />
-        </IconButton>
-        <Typography variant="h6" className={classes.ubuntuFont}>
-          Daily Trends by Hour
-        </Typography>
-      </Toolbar>
-    </AppBar>
-  )
 
   function lineGraph(data) {
     return (
@@ -510,17 +487,16 @@ function Daily() {
 }
 
   if (error) {
-    return <div> {navbar} {spacer} Error: {error.message}</div>
+    return <div> {spacer} Error: {error.message}</div>
   }
 
   if (errorB) {
-    return <div> {navbar} {spacer} Error: {error.message} </div>
+    return <div> {spacer} Error: {error.message} </div>
   }
 
   else {
     return (
       <div className={classes.content}>
-        {navbar}
         {spacer}
         {spacer}
         <MuiPickersUtilsProvider utils={DateFnsUtils}>

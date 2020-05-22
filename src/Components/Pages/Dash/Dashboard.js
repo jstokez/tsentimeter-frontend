@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import clsx from 'clsx';
 import { makeStyles } from '@material-ui/core/styles';
 import CssBaseline from '@material-ui/core/CssBaseline';
@@ -28,6 +28,9 @@ import Card from '@material-ui/core/Card';
 import CardActions from '@material-ui/core/CardActions';
 import CardContent from '@material-ui/core/CardContent';
 import Tweets from '../Tabs/Tweets.js'
+import Daily from '../Tabs/Daily.js'
+import Monthly from '../Tabs/Monthly.js'
+import Yearly from '../Tabs/Yearly.js'
 
 import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
 
@@ -183,10 +186,21 @@ const useStyles = makeStyles((theme) => ({
   }
 }));
 
+function usePrevious(value) {
+  const ref = useRef();
+  useEffect(() => {
+    ref.current = value;
+  });
+  return ref.current;
+}
+
 export default function Dashboard() {
 
   const [curPage, setCurPage] = useState("home");
+
   const [curTitle, setCurTitle] = useState("");
+
+  //const prevPage = usePrevious(curPage);
 
   const classes = useStyles();
   const [open, setOpen] = useState(false);
@@ -197,6 +211,7 @@ export default function Dashboard() {
   }
 
   const handleHome = () => {
+    history.push("/")
     setCurPage("home");
     setCurTitle("")
   }
@@ -325,6 +340,18 @@ export default function Dashboard() {
     <Tweets />
   )
 
+  let dailyPage = (
+    <Daily />
+  )
+
+  let monthlyPage = (
+    <Monthly />
+  )
+
+  let yearlyPage = (
+    <Yearly />
+  )
+
   switch (curPage) {
     case "home":
       curRender = homePage;
@@ -332,10 +359,16 @@ export default function Dashboard() {
     case "tweets":
       curRender = tweetsPage;
       break;
+    case "daily":
+      curRender = dailyPage;
+      break;
+    case "monthly":
+      curRender = monthlyPage;
+      break;
+    case "yearly":
+      curRender = yearlyPage;
+      break; 
   }
-
-
-
 
   return (
     <div className={classes.root}>

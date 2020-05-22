@@ -5,8 +5,6 @@ import 'bootstrap/dist/css/bootstrap.css';
 import Dashboard from '../Pages/Dash/Dashboard';
 import AboutPage from '../Pages/Home/AboutPage';
 import Monthly from '../Pages/Tabs/Monthly';
-import Daily from '../Pages/Tabs/Daily';
-import Tweets from '../Pages/Tabs/Tweets';
 import Yearly from '../Pages/Tabs/Yearly';
 
 function App() {
@@ -16,10 +14,10 @@ function App() {
         <Switch>
           <Route path="/" exact component={Dashboard} />
           <Route path="/about" exact component={AboutPage} />
-          <Route path="/monthly" exact component={Monthly} />
-          <Route path="/daily" exact component={Daily} />
-          <Route path="/yearly" exact component={Yearly} />
-          <Route path="/tweets" exact component={Tweets} />
+          <Route path="/monthly" exact component={Dashboard}  />
+          <Route path="/daily" exact component={Dashboard} />
+          <Route path="/yearly" exact component={Dashboard} />
+          <Route path="/tweets" exact component={Dashboard} />
         </Switch>
       </div>
     </Router>

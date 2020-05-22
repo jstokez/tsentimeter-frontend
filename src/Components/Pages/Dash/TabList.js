@@ -13,18 +13,24 @@ export default function TabList(props) {
 
   const yearlyHandler = () => {
     props.history.push("/yearly")
+    props.setCurPage("yearly");
+    props.setCurTitle("Yearly Trends by Month")
   }
 
   const monthlyHandler = () => {
     props.history.push("/monthly")
+    props.setCurPage("monthly");
+    props.setCurTitle("Monthly Trends by Day")
   }
 
   const dailyHandler = () => {
     props.history.push("/daily")
+    props.setCurPage("daily");
+    props.setCurTitle("Daily Trends by Hour")
   }
 
   const tweetHandler = () => {
-    // props.history.push("/tweets")
+    props.history.push("/tweets")
     props.setCurPage("tweets");
     props.setCurTitle("Random Tweets")
   }
