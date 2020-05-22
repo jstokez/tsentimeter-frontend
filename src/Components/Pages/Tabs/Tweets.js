@@ -90,6 +90,7 @@ const countOptions = [
   { count: "50" },
   { count: "75" },
   { count: "100" },
+  { count: "150" },
 ]
 
 function Tweets() {
@@ -114,29 +115,11 @@ function Tweets() {
 
   const onSubmit = data => console.log(data);
 
-  const handleBack = () => {
-    history.push("/")
-  }
-
-  // useEffect(() => {
-  //   apiService.getTweetsTopicSentimentCount("Trump", 1, 10)
-  //     .then(res => {
-  //       const bet = res.data['sentiments'];
-  //       setTweets(bet);
-  //       setLoaded(true);
-  //       setError(null);
-  //     })
-  //     .catch(error => {
-  //       setLoaded(true);
-  //       setError(error);
-  //     })
-  // })
-
   const handleSearch = () => {
     setTweets(["", ""])
-    if (getValues().topic != "" &&
-      getValues().sentiment != "" &&
-      getValues().count != "") {
+    if (getValues().topic !== "" &&
+      getValues().sentiment !== "" &&
+      getValues().count !== "") {
 
       setLoaded(false);
 
@@ -161,67 +144,20 @@ function Tweets() {
           setLoaded(true);
           setError(error);
         })
-
-      // {reset({
-      //     topic: "",
-      //     sentiment: "",
-      //     count: ""
-      // })
-      // }
     }
 
 
   }
 
-  const navbar = (
-    <AppBar className={clsx(classes.appBar)}>
-      <Toolbar className={classes.toolbar}>
-        <IconButton onClick={handleBack} edge="start" className={classes.menuButton} color="inherit" aria-label="menu">
-          <ArrowBackIosIcon />
-        </IconButton>
-        <IconButton onClick={handleBack} edge="start" className={classes.menuButton} color="inherit" aria-label="menu">
-          <img
-            src={twit}
-            height="52"
-            width="52"
-          />
-        </IconButton>
-        <Typography variant="h6" className={classes.ubuntuFont}>
-          Random Tweets
-        </Typography>
-      </Toolbar>
-    </AppBar>
-  )
-
   const spacer = <p className={classes.appBarSpacer}></p>
 
-  // let outTweets;
-  // if (clicked) {
-  // outTweets =
-  //   <main className={classes.content}> {tweets.map((item, i) =>
-  //     <TwitterTweetEmbed key={i} tweetId={item.tweet_id} />)}
-  //   </main>
-  // }
-  // else {
-  //   outTweets = <main>shit</main>
-  // }
-
-  // var i;
-  // for (i = 0; i < tweets.length; i++) {
-  //   console.log(tweets[i]['tweet_id'])
-  //   tweets[i]['tweet_id'] = String(tweets[i]['tweet_id']);
-  //   console.log(typeof tweets[i]['tweet_id'])
-  // }
-
   if (error) {
-    return <div> {navbar} {spacer} Error: {error.message}</div>
+    return <div> {spacer} Error: {error.message}</div>
   }
-  //else if (!isLoaded) {
-  //   return <div> {navbar} {spacer} Loading...</div> }
+
   else {
     return (
       <div className={classes.content}>
-        {navbar}
         {spacer}
         {/* <DevTool control={control} /> */}
         <br />
@@ -285,7 +221,6 @@ function Tweets() {
             color="primary"
             type="submit"
             disabled={!isLoaded}
-            // disabled={!!errors.sentiment || !!errors.topic || !!errors.count || !isLoaded}
             onClick={handleSearch}
           > 
           <SearchIcon fontSize="large"/>
@@ -295,7 +230,6 @@ function Tweets() {
         <main className={classes.content}> {tweets.map((item, i) =>
           <TwitterTweetEmbed key={i} tweetId={item.tweet_id} />)}
         </main>
-        {/* <div>{JSON.stringify(getValues())}</div> */}
       </div>
 
     );

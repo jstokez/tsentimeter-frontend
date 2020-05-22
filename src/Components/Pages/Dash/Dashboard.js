@@ -27,6 +27,7 @@ import { ResponsiveLine } from '@nivo/line';
 import Card from '@material-ui/core/Card';
 import CardActions from '@material-ui/core/CardActions';
 import CardContent from '@material-ui/core/CardContent';
+import Tweets from '../Tabs/Tweets.js'
 
 import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
 
@@ -183,6 +184,10 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 export default function Dashboard() {
+
+  const [curPage, setCurPage] = useState("home");
+  const [curTitle, setCurTitle] = useState("");
+
   const classes = useStyles();
   const [open, setOpen] = useState(false);
   const history = useHistory();
@@ -192,7 +197,8 @@ export default function Dashboard() {
   }
 
   const handleHome = () => {
-    history.push("/")
+    setCurPage("home");
+    setCurTitle("")
   }
 
   const handleDrawerOpen = () => {
@@ -207,9 +213,129 @@ export default function Dashboard() {
 
   const spacer = <p className={classes.appBarSpacer}></p>
 
+  const homePage = (
+    <main className={classes.content}>
+      <div className={classes.appBarSpacer} />
+      {/* main page content = Hot Topics Start */}
+      {/* {Hot} */}
+      <div className={classes.twitgrey}>
+        {spacer}
+        {spacer}
+        <img
+          src={twit}
+          height="200"
+          width="200"
+        />
+        <Typography style={{ "color": "#1DA1F2" }} component="h1" variant="h2" color="initial" noWrap className={classes.ubuntuTitleFont}>
+          TwitTrends
+    </Typography>
+
+        <Typography style={{ "color": "#1DA1F2" }} component="h1" variant="h5" color="initial" noWrap className={classes.ubuntuFont}>
+          Sentiment. Simplified.
+    </Typography>
+        <Button variant="contained" onClick={goToInfo} className={classes.buttonStyle}>Learn more</Button>
+
+      </div>
+      <div id={"info"} className={classes.twitblue}>
+        {spacer}
+        <Typography component="h1" variant="h3" color="initial" noWrap className={classes.ubuntuTitleFont}>
+          What does TwitTrends do?
+    </Typography>
+        {spacer}
+
+        <Grid style={{ height: "75%" }} container spacing={1}>
+          <Grid container item xs={12} spacing={3}>
+            <Grid item className={classes.center} xs={6}>
+              <Card className={classes.cardStyle}>
+                <CardContent>
+                  <Typography className={classes.ubuntuFont} color="textSecondary" gutterBottom>
+                    Pulls real-time and historical tweets from Twitter
+              </Typography>
+                </CardContent>
+              </Card>
+            </Grid>
+            <Grid item className={classes.center} xs={6}>
+              <FontAwesomeIcon icon={faWindowRestore} size="7x" />
+            </Grid>
+          </Grid>
+          <Grid container item xs={12} spacing={3}>
+            <Grid className={classes.center} item xs={6}>
+              <FontAwesomeIcon icon={faLaptopCode} size="7x" />
+            </Grid>
+            <Grid item className={classes.center} xs={6}>
+              <Card className={classes.cardStyle}>
+                <CardContent>
+                  <Typography className={classes.ubuntuFont} color="textSecondary" gutterBottom>
+                    Uses machine learning to score tweet sentiments from 0 to 1
+              </Typography>
+                </CardContent>
+              </Card>
+            </Grid>
+          </Grid>
+          <Grid container item xs={12} spacing={3}>
+            <Grid item className={classes.center} xs={6}>
+              <Card className={classes.cardStyle}>
+                <CardContent>
+                  <Typography className={classes.ubuntuFont} color="textSecondary" gutterBottom>
+                    Displays sentiment trends over time on hot topics
+              </Typography>
+                </CardContent>
+              </Card>
+            </Grid>
+            <Grid className={classes.center} item xs={6}>
+              <FontAwesomeIcon icon={faChartLine} size="7x" />
+            </Grid>
+          </Grid>
+        </Grid>
+
+      </div>
+      {/* {spacer}
+    <br />
+    <br /> */}
+
+      {/* <Typography style={{minWidth: "50px", minHeight:"50px"}} component="h1" variant="h3" color="initial" noWrap className={classes.title}>
+      sentiment analysis. real tweets.
+    </Typography> */}
+
+      {/* <div className={classes.twitgreyMini}> */}
+      {/* {spacer} */}
+      {/* <Typography style={{"textAlign": "right", "color": "#1DA1F2" }} component="h1" variant="h4" color="initial" noWrap className={classes.title}>
+      expand tabs to begin
+    </Typography> */}
+      {/* </div> */}
+      {/* <div className={classes.footer}></div> */}
+
+
+      {/* <Container maxWidth="lg" className={classes.container} style={{ "height": "800px" }}> */}
+      {/* {lineGraph} */}
+      {/* {Hot} */}
+      {/* </Container> */}
+
+      {/* main page content = Hot Topics End */}
+    </main>
+  )
+
   function goToInfo() {
     window.location = "#info";
   }
+
+  let curRender;
+
+  let tweetsPage = (
+    <Tweets />
+  )
+
+  switch (curPage) {
+    case "home":
+      curRender = homePage;
+      break;
+    case "tweets":
+      curRender = tweetsPage;
+      break;
+  }
+
+
+
 
   return (
     <div className={classes.root}>
@@ -232,9 +358,12 @@ export default function Dashboard() {
               width="52"
             />
           </IconButton>
+          <Typography variant="h6" className={classes.ubuntuFont}>
+            {curTitle}
+          </Typography>
           <Typography component="h1" variant="h6" color="inherit" noWrap className={classes.title}>
           </Typography>
-          <IconButton style={{color: "rgba(0, 0, 0, 0.54)"}} onClick={handleAbout} color="inherit">
+          <IconButton style={{ color: "rgba(0, 0, 0, 0.54)" }} onClick={handleAbout} color="inherit">
             <InfoOutlinedIcon />
           </IconButton>
         </Toolbar>
@@ -252,107 +381,13 @@ export default function Dashboard() {
           </IconButton>
         </div>
         <Divider />
-        <TabList history={history} />
+        <TabList history={history} setCurPage={setCurPage} setCurTitle={setCurTitle}/>
       </Drawer>
-      <main className={classes.content}>
-        <div className={classes.appBarSpacer} />
-        {/* main page content = Hot Topics Start */}
-        {/* {Hot} */}
-        <div className={classes.twitgrey}>
-          {spacer}
-          {spacer}
-          <img
-            src={twit}
-            height="200"
-            width="200"
-          />
-          <Typography style={{ "color": "#1DA1F2" }} component="h1" variant="h2" color="initial" noWrap className={classes.ubuntuTitleFont}>
-            TwitTrends
-          </Typography>
-
-          <Typography style={{ "color": "#1DA1F2" }} component="h1" variant="h5" color="initial" noWrap className={classes.ubuntuFont}>
-            Sentiment. Simplified.
-          </Typography>
-          <Button variant="contained" onClick={goToInfo} className={classes.buttonStyle}>Learn more</Button>
-
-        </div>
-        <div id={"info"} className={classes.twitblue}>
-          {spacer}
-          <Typography  component="h1" variant="h3" color="initial" noWrap className={classes.ubuntuTitleFont}>
-            What does TwitTrends do?
-          </Typography>
-          {spacer}
-
-          <Grid style={{height: "75%"}} container spacing={1}>
-            <Grid container item xs={12} spacing={3}>
-              <Grid item className={classes.center} xs={6}>
-                <Card className={classes.cardStyle}>
-                  <CardContent>
-                    <Typography className={classes.ubuntuFont} color="textSecondary" gutterBottom>
-                    Pulls real-time and historical tweets from Twitter                  
-                    </Typography>
-                  </CardContent>
-                </Card>                
-              </Grid>
-              <Grid item className={classes.center} xs={6}>
-                <FontAwesomeIcon icon={faWindowRestore} size="7x"/>
-              </Grid>
-            </Grid>
-            <Grid container item xs={12} spacing={3}>
-              <Grid className={classes.center} item xs={6}>
-                <FontAwesomeIcon icon={faLaptopCode} size="7x" />
-              </Grid>
-              <Grid item className={classes.center} xs={6}>
-                <Card className={classes.cardStyle}>
-                  <CardContent>
-                    <Typography className={classes.ubuntuFont} color="textSecondary" gutterBottom>
-                    Uses machine learning to score tweet sentiments from 0 to 1                 
-                    </Typography>
-                  </CardContent>
-                </Card>  
-              </Grid>
-            </Grid>
-            <Grid container item xs={12} spacing={3}>
-              <Grid item className={classes.center} xs={6}>
-                <Card className={classes.cardStyle}>
-                  <CardContent>
-                    <Typography className={classes.ubuntuFont} color="textSecondary" gutterBottom>
-                    Displays sentiment trends over time on hot topics            
-                    </Typography>
-                  </CardContent>
-                </Card>  
-              </Grid>
-              <Grid className={classes.center} item xs={6}>
-                <FontAwesomeIcon icon={faChartLine} size="7x" />
-              </Grid>
-            </Grid>
-          </Grid>
-
-        </div>
-          {/* {spacer}
-          <br />
-          <br /> */}
-
-          {/* <Typography style={{minWidth: "50px", minHeight:"50px"}} component="h1" variant="h3" color="initial" noWrap className={classes.title}>
-            sentiment analysis. real tweets.
-          </Typography> */}
-
-        {/* <div className={classes.twitgreyMini}> */}
-          {/* {spacer} */}
-          {/* <Typography style={{"textAlign": "right", "color": "#1DA1F2" }} component="h1" variant="h4" color="initial" noWrap className={classes.title}>
-            expand tabs to begin
-          </Typography> */}
-        {/* </div> */}
-        {/* <div className={classes.footer}></div> */}
-
-
-        {/* <Container maxWidth="lg" className={classes.container} style={{ "height": "800px" }}> */}
-          {/* {lineGraph} */}
-          {/* {Hot} */}
-        {/* </Container> */}
-        
-        {/* main page content = Hot Topics End */}
-      </main>
+      {/* main content begins */}
+      <div className={classes.content}>
+        {curRender}
+      </div>
+      {/* main content ends */}
     </div>
   );
 }

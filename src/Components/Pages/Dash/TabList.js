@@ -24,7 +24,9 @@ export default function TabList(props) {
   }
 
   const tweetHandler = () => {
-    props.history.push("/tweets")
+    // props.history.push("/tweets")
+    props.setCurPage("tweets");
+    props.setCurTitle("Random Tweets")
   }
 
 
