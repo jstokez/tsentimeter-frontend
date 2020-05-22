@@ -1,14 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import ApiService from '../../../api/ApiService';
 import IconButton from '@material-ui/core/IconButton';
-import clsx from 'clsx';
 import { makeStyles } from '@material-ui/core/styles';
-import AppBar from '@material-ui/core/AppBar';
-import Toolbar from '@material-ui/core/Toolbar';
 import Typography from '@material-ui/core/Typography';
-import twit from '../Dash/twittrends_icon.png';
-import { useHistory } from 'react-router-dom';
-import ArrowBackIosIcon from '@material-ui/icons/ArrowBackIos';
 import TextField from '@material-ui/core/TextField';
 import Autocomplete from '@material-ui/lab/Autocomplete';
 import { useForm } from 'react-hook-form';
@@ -147,7 +141,7 @@ const undefTweet2 =
 // d2 is the entire data for second
 function arrContains(d2, di) {
   for (let i = 0; i < d2.length; i++) {
-    if (d2[i].x == di.x) {
+    if (d2[i].x === di.x) {
       return true;
     }
   }
@@ -156,7 +150,7 @@ function arrContains(d2, di) {
 
 function arr2Contains(d2, di) {
   for (let i = 0; i < d2.length; i++) {
-    if (d2[i] == di) {
+    if (d2[i] === di) {
       return true;
     }
   }
@@ -166,7 +160,6 @@ function arr2Contains(d2, di) {
 function Daily() {
 
   const classes = useStyles();
-  const history = useHistory();
 
   const [isLoaded, setLoaded] = useState(true);
   const [isBLoaded, setBLoaded] = useState(true);
@@ -188,7 +181,7 @@ function Daily() {
   const soloData = [tweets];
 
   //remove handleSubmit
-  const { register, handleSubmit, errors, reset, control, getValues } = useForm({
+  const { register, handleSubmit, errors, control, getValues } = useForm({
     mode: 'onChange',
     reValidateMode: 'onChange',
     defaultValues: {
@@ -200,12 +193,9 @@ function Daily() {
 
   const handleDateChange = (date) => {
     setSelectedDate(date);
-    // console.log(date.getFullYear())
-    // console.log(date.getDate())
-    // console.log(monthNames[date.getMonth()])
   };
 
-  const onSubmit = data => console.log(data);
+  //const onSubmit = data => console.log(data);
 
   const handleSearch = () => {
 
@@ -214,7 +204,7 @@ function Daily() {
     let year = selectedDate.getFullYear();
 
     // console.log(typeof getValues().topicB)
-    if (getValues().topicB == "") {
+    if (getValues().topicB === "") {
       setCompFlag(false);
       setUndefFlag2(false);
     }

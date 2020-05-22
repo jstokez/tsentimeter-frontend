@@ -1,26 +1,16 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { TwitterTweetEmbed } from 'react-twitter-embed';
 import ApiService from '../../../api/ApiService';
 import IconButton from '@material-ui/core/IconButton';
-import clsx from 'clsx';
 import { makeStyles } from '@material-ui/core/styles';
-
-import AppBar from '@material-ui/core/AppBar';
-import Toolbar from '@material-ui/core/Toolbar';
-import Typography from '@material-ui/core/Typography';
-import twit from '../Dash/twittrends_icon.png';
-import { useHistory } from 'react-router-dom';
 import SearchIcon from '@material-ui/icons/Search';
-import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
-import ArrowBackIosIcon from '@material-ui/icons/ArrowBackIos';
 import TextField from '@material-ui/core/TextField';
 import Autocomplete from '@material-ui/lab/Autocomplete';
 import { useForm } from 'react-hook-form';
 import { DevTool } from 'react-hook-form-devtools'
 
 const apiService = new ApiService();
-const drawerWidth = 240;
 
 const useStyles = makeStyles((theme) => ({
   root: {
@@ -96,14 +86,13 @@ const countOptions = [
 function Tweets() {
 
   const classes = useStyles();
-  const history = useHistory();
 
   const [isLoaded, setLoaded] = useState(true);
   const [error, setError] = useState(null);
   const [tweets, setTweets] = useState(['', '']);
 
   //remove handleSubmit
-  const { register, handleSubmit, errors, reset, control, getValues } = useForm({
+  const { register, handleSubmit, errors, control, getValues } = useForm({
     mode: 'onChange',
     reValidateMode: 'onChange',
     defaultValues: {
@@ -113,7 +102,7 @@ function Tweets() {
     }
   })
 
-  const onSubmit = data => console.log(data);
+  // const onSubmit = data => console.log(data);
 
   const handleSearch = () => {
     setTweets(["", ""])
@@ -124,13 +113,13 @@ function Tweets() {
       setLoaded(false);
 
       let numSentiment;
-      if (getValues().sentiment == 'Positive') {
+      if (getValues().sentiment === 'Positive') {
         numSentiment = 1;
       }
-      else if (getValues().sentiment == 'Negative') {
+      else if (getValues().sentiment === 'Negative') {
         numSentiment = 0;
       }
-      else if (getValues().sentiment == 'Neutral') {
+      else if (getValues().sentiment === 'Neutral') {
         numSentiment = 2;
       }
       apiService.getTweetsTopicSentimentCount(getValues().topic.replace(/\s/g, ""), numSentiment, getValues().count)

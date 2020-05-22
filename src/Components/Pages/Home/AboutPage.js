@@ -1,27 +1,14 @@
-import React, { useState, useEffect } from 'react';
-import { TwitterTweetEmbed } from 'react-twitter-embed';
-import ApiService from '../../../api/ApiService';
-
+import React from 'react';
 import clsx from 'clsx';
 import { makeStyles } from '@material-ui/core/styles';
-
 import AppBar from '@material-ui/core/AppBar';
 import Toolbar from '@material-ui/core/Toolbar';
-
 import IconButton from '@material-ui/core/IconButton';
-
 import twit from '../Dash/twittrends_icon.png';
 import { useHistory } from 'react-router-dom';
-
-import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
-
 import ArrowBackIosIcon from '@material-ui/icons/ArrowBackIos';
 import { Grid, Container } from '@material-ui/core';
-
 import TeamCard from "./TeamCard.js";
-
-const apiService = new ApiService();
-const drawerWidth = 240;
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -79,49 +66,11 @@ const useStyles = makeStyles((theme) => ({
 
 function AboutPage() {
     const classes = useStyles();
-    const [isLoaded, setLoaded] = useState(false);
-    const [bidenTweet, setBidenTweet] = useState('');
-    const [error, setError] = useState(null);
     const history = useHistory();
-
-    const [isTestLoaded, setTestLoaded] = useState(false);
-    const [testTweet, setTestTweet] = useState(['Test1', 'Test2']);
-    const [testError, setTestError] = useState(null);
-
 
     const handleBack = () => {
         history.push("/")
     }
-
-    // Get Request : Return a single Tweet of topic - "Biden"
-    useEffect(() => {
-        apiService.getTweetsTopic("Biden")
-            .then(res => {
-                setBidenTweet(res.data);
-                setLoaded(true);
-                setError(null);
-            })
-            .catch(error => {
-                setLoaded(true);
-                setError(error);
-            });
-    }, []);
-
-    useEffect(() => {
-        apiService.getTweetsTopicSentimentCount('Biden', 1, 10)
-            .then(res => {
-                const bet = res.data['tweet_ids'];
-                setTestTweet(bet);
-                setTestLoaded(true);
-                setTestError(null);
-            })
-            .catch(error => {
-                setTestLoaded(true);
-                setTestError(testError);
-            })
-    })
-
-    console.log(bidenTweet);
 
     const navbar = (
         <AppBar className={clsx(classes.appBar)}>
@@ -132,6 +81,7 @@ function AboutPage() {
                 <IconButton onClick={handleBack} edge="start" className={classes.menuButton} color="inherit" aria-label="menu">
                     <img
                         src={twit}
+                        alt={""}
                         height="52"
                         width="52"
                     />
@@ -149,12 +99,6 @@ function AboutPage() {
                      ] 
 
     const spacer = <p className={classes.appBarSpacer}></p>
-
-    if (error) {
-        return <div> {navbar} {spacer} Error: {error.message}</div>
-    } else if (!isLoaded) {
-        return <div> {navbar} {spacer} Loading...</div>
-    } else {
         return (
             <div className={classes.root}>
                 {navbar}
@@ -194,6 +138,5 @@ function AboutPage() {
             </div>
         );
     }
-}
 
 export default AboutPage;
